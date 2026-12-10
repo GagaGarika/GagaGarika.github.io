@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Galib Krdzalic, physicist and engineer. Experiments, writing and technology advisory."><title>Galib Krdzalic | Physicist &amp; Engineer</title>
+<style>
+:root{color-scheme:dark;--base:#0a121a;--fg:#edf3ee;--soft:#aabeba;--mint:#99ebca;--edge:#36504d;--ink:#091c17}*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--fg);font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:2px solid var(--mint);outline-offset:6px}.width{width:min(1360px,91%);margin-inline:auto}.mono{font:650 .83rem/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.115em}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:21px;border-bottom:1px solid var(--edge)}.brand{font-weight:760;text-decoration:none}.nav{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,3vw,38px)}.nav a{text-decoration:none;color:#c4d2cd}.nav a:hover,.minor:hover,.door:hover .go{color:var(--mint)}h1,h2,p,figure{margin:0}.hero{position:relative;display:grid;grid-template-columns:1fr .85fr;align-items:stretch;min-height:480px;isolation:isolate;border-bottom:1px solid var(--edge)}.intro{padding-block:clamp(58px,8vw,116px) 57px;z-index:1}.kicker{color:var(--mint)}h1{font-size:clamp(4rem,9.3vw,9rem);line-height:.86;letter-spacing:-.088em;font-weight:650;margin:20px 0 25px}h1 span{display:block}.lead{font-size:clamp(1.13rem,2vw,1.52rem);max-width:37ch;color:#c5d3cf}.art{margin:18px 0 0 -7%;min-width:0;position:relative;align-self:stretch;display:flex;align-items:center;overflow:hidden}.art svg{display:block;width:100%;height:auto}.art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--base),transparent 25%),linear-gradient(0deg,var(--base),transparent 24%,transparent 77%,var(--base));}.index{padding-block:27px 48px}.index-label{color:var(--mint);margin-bottom:15px}.door{display:grid;grid-template-columns:minmax(115px,.5fr) minmax(0,1.05fr) minmax(0,1fr) auto;align-items:center;gap:20px;padding:24px 12px 24px 0;border-top:1px solid var(--edge);text-decoration:none}.door:last-of-type{border-bottom:1px solid var(--edge)}.door:hover{background:#102320}.door h2{font-size:clamp(1.35rem,2.4vw,2.25rem);line-height:1.04;letter-spacing:-.055em;font-weight:650}.door p{color:var(--soft)}.go{color:#d1ddd7;font-weight:650}.door .mono{color:var(--mint)}footer{border-top:1px solid var(--edge);color:var(--soft)}.foot{padding-block:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}.minor{color:inherit}.skip{position:absolute;top:-100px;left:1rem;background:var(--mint);color:var(--ink);padding:.5rem}.skip:focus{top:1rem;z-index:3}
+@media(max-width:850px){.hero{min-height:0;grid-template-columns:1fr .6fr}.intro{padding-block:54px}.door{grid-template-columns:minmax(90px,.5fr) 1fr 1fr;gap:12px}.go{display:none}}@media(max-width:580px){.hero{display:block}.art{position:absolute;inset:3% 0 0 20%;margin:0;z-index:-1;opacity:.34}.intro{padding-block:55px 42px}.mast{flex-wrap:wrap;padding-block:14px}.door{grid-template-columns:1fr;padding-block:17px;gap:6px}.lead{max-width:27ch}.nav{font-size:.92rem}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast width"><a class="brand" href="./index.html">Galib Krdzalic</a><nav class="nav" aria-label="Main"><a href="./lab/">Lab</a><a href="https://x.com/drGarika">Writing</a><a href="https://krdzalic-advisory.com/">Advisory</a></nav></header>
+<main id="main" class="width"><section class="hero" aria-labelledby="name"><div class="intro"><p class="kicker mono">Physicist · Engineer · Technology advisor</p><h1 id="name">Galib<span>Krdzalic.</span></h1><p class="lead">I build and write about what happens when physics, software and engineering meet the real world.</p></div><figure class="art" aria-hidden="true"><svg viewBox="390 0 550 290" preserveAspectRatio="xMidYMid slice" focusable="false"><g id="quasi-tiles" stroke="#142329" stroke-width="1"></g></svg></figure></section>
+<section class="index" aria-label="Explore"><p class="index-label mono">Explore</p>
+<a class="door" href="./lab/"><span class="mono">Build</span><h2>GARIKA LAB</h2><p>Playable physics and engineering prototypes. See what works, what doesn’t, and what I try next.</p><span class="go" aria-hidden="true">Enter the lab</span></a>
+<a class="door" href="https://x.com/drGarika"><span class="mono">Write</span><h2>Notes on X</h2><p>Physics, AI, engineering and the questions technology raises.</p><span class="go" aria-hidden="true">Read on X</span></a>
+<a class="door" href="https://krdzalic-advisory.com/"><span class="mono">Work</span><h2>Technology Advisory</h2><p>From business and technology decisions through programme leadership to delivery.</p><span class="go" aria-hidden="true">Visit Advisory</span></a>
+</section></main>
+<footer><div class="foot width"><span>Galib Krdzalic</span><a class="minor" href="https://github.com/GagaGarika">GitHub profile</a></div></footer>
+<script>"use strict";
+(() => {
+ const body=document.getElementById("quasi-tiles");
+ const ns="http://www.w3.org/2000/svg";
+ const normals=Array.from({length:5},(_,i)=>[Math.cos(2*Math.PI*i/5),Math.sin(2*Math.PI*i/5)]);
+ const gamma=[.11,.27,-.32,.08,-.14];
+ const drawn=document.createDocumentFragment(),fills=["#244454","#264d54","#306866","#397b6f","#2b5b62"];
+ const project=k=>k.reduce(([x,y],v,j)=>[x+v*normals[j][0],y+v*normals[j][1]],[0,0]);
+ const size=19,limit=28;
+ for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){
+  const [ax,ay]=normals[a],[bx,by]=normals[b],d=ax*by-ay*bx;
+  for(let i=-limit;i<=limit;i++)for(let j=-limit;j<=limit;j++){
+   const h=i-gamma[a],k=j-gamma[b],x=(h*by-ay*k)/d,y=(ax*k-h*bx)/d;
+   const cell=normals.map(([nx,ny],l)=>Math.ceil(nx*x+ny*y+gamma[l]));
+   cell[a]=i;cell[b]=j;
+   const [u,v]=project(cell),px=500+size*u,py=145-size*v;
+   if(px < -2*size||px > 1000+2*size||py < -2*size||py > 290+2*size)continue;
+   const q=[[0,0],[ax,ay],[ax+bx,ay+by],[bx,by]];
+   const poly=document.createElementNS(ns,"polygon");
+   poly.setAttribute("points",q.map(([dx,dy])=>(px+dx*size).toFixed(2)+","+(py-dy*size).toFixed(2)).join(" "));
+   poly.setAttribute("fill",fills[(a+b+(Math.abs(a-b)===1||Math.abs(a-b)===4?0:2))%5]);
+   drawn.append(poly);
+  }
+ }
+ body.append(drawn);
+})();
+</script>
+</body></html>
