@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Depot Cockpit · Simulation</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f9;--p:#fff;--p2:#f4f7fb;--tx:#233149;--head:#17243c;--mu:#52667f;--ln:#dbe3ee;--ln2:#edf0f6;--rule:#cbd5df;--sel:#e6ebf0;--blue:#254fbb;--plus:#137566;--minus:#a33a4b;--band1:#26365a;--band2:#17243c}
+:root.dark{color-scheme:dark;--bg:#08090b;--p:#111214;--p2:#171a20;--tx:#e3e7ed;--head:#f5f7fa;--mu:#b5bac4;--ln:#3a3d44;--ln2:#272b34;--rule:#454a55;--sel:#1c2330;--blue:#9db9ff;--plus:#69d7ba;--minus:#f3a5ad;--band1:#202d52;--band2:#101523}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}.wrap{width:min(1360px,94%);margin:auto}.top{min-height:53px;border-bottom:1px solid var(--ln);background:var(--p)}.top .wrap,.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}.top .wrap{min-height:53px}.brand{color:var(--head);letter-spacing:.065em;font-weight:750}.brand span{color:var(--blue)}.top-tools{display:flex;align-items:center;gap:12px}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;background:var(--sel);color:var(--head);font-size:11px;font-weight:750;letter-spacing:.075em}.quiet,select,input{font:inherit;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 9px}button{font:inherit;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}main{padding:16px 0 32px}.hero{border-radius:10px;padding:13px 18px;border-top:3px solid #6b90ef;background:linear-gradient(112deg,var(--band1),var(--band2));color:#fff}.hero h1{font-size:22px;line-height:1.13;margin:0 0 4px;letter-spacing:-.02em}.hero p{margin:0;color:#d9e3f7;font-size:12px}.sum{text-align:right;white-space:nowrap}.sum strong{display:block;font-size:28px;line-height:1.18}.kicker{color:var(--blue);font-size:11px;font-weight:750;letter-spacing:.08em;margin:12px 0 7px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.stat,.card{background:var(--p);border:1px solid var(--ln);border-radius:9px}.stat{padding:9px 10px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:5px;border-bottom:2px solid var(--ln)}.stat span,.stat small{font-size:11px}.stat strong{font-size:clamp(12px,1.25vw,19px);grid-column:2;grid-row:1/3;white-space:nowrap}.muted{color:var(--mu)}.positive{color:var(--plus)}.negative{color:var(--minus)}.subnav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 10px;box-shadow:inset 0 -1px var(--rule)}.tab{color:var(--tx);background:var(--sel);border:1px solid var(--rule);border-radius:8px 8px 0 0;padding:9px 14px;min-height:40px;font-weight:600}.tab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:8px;opacity:.65}.tab[aria-selected="true"]{background:var(--p);color:var(--head);border-color:var(--blue);border-bottom-color:var(--p);box-shadow:inset 0 3px var(--blue)}.card{padding:14px;border-radius:12px}.card h2{margin:0 0 5px;color:var(--head);font-size:18px}.desc{margin:0 0 12px;font-size:13px}.sort{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:8px;color:var(--mu);font-size:12px}.table-scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap}thead{background:var(--p2);color:var(--mu)}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--ln2)}thead th{font-size:12px}th:first-child,td:nth-child(2),thead th:nth-child(2){text-align:left}tbody th{font-weight:620}tbody tr:hover{background:var(--p2)}tbody tr:last-child>*{border-bottom:0}.chart{margin:0 0 16px;max-width:980px}.chart svg{width:100%;display:block}.gridline{stroke:var(--ln);stroke-dasharray:3 3}.series{fill:none;stroke:var(--blue);stroke-width:3}.point{fill:var(--blue)}.chart-label{fill:var(--mu);font-size:14px}.bar-row{display:grid;grid-template-columns:minmax(70px,140px) minmax(85px,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln2);max-width:920px}.bar-row meter{width:100%;height:13px;accent-color:var(--blue)}meter::-webkit-meter-optimum-value{background:var(--blue)}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.controls label{color:var(--mu);font-size:12px}.controls input{display:block;margin-top:3px;width:11ch}.plan-result{color:var(--head);font-weight:700}footer{border-top:1px solid var(--ln);padding:12px 0;color:var(--mu);font-size:12px}@media(max-width:980px){.stat{display:flex;flex-direction:column;align-items:flex-start}}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.sum{text-align:left}.stat:last-child{grid-column:1/-1}.stat strong{font-size:16px}.top-tools{gap:6px}.tab{padding:7px 9px;font-size:12px;min-height:38px}.tab::before{margin-right:5px}.card{padding:10px}.bar-row{gap:7px}.bar-row span{font-size:11px}}@media(max-width:350px){.top .wrap{flex-wrap:wrap;padding:6px 0}}
+.sample-strip{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.sample-strip .kicker{margin:0}.sample-strip button{border-color:var(--blue)}.sample-strip span{font-size:12px;padding-left:4px}.sample-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.top-tools a,.sample-tools a{color:inherit;text-underline-offset:.2em}@media(max-width:450px){.top .wrap,.top-tools{flex-wrap:wrap}.top-tools a{font-size:12px}}[hidden]{display:none!important}.local-file{max-width:100%;margin-block:4px}</style></head>
+<body><header class="top"><div class="wrap"><div class="brand"><span>PORTFOLIO</span> · OS</div><div class="top-tools"><a href="./index.html#journal">Lab Journal</a><span id="modeBadge" class="badge">DEMO · KEINE ECHTDATEN</span><button type="button" class="quiet" id="theme" aria-pressed="true">Hell</button></div></div></header>
+<main class="wrap"><header class="hero"><div><h1>Vermögen im Überblick</h1><p id="modeIntro">Simuliertes Depot · 10 erfundene Aktien</p></div><div class="sum"><strong id="total">…</strong><p id="valueLabel">Simulierter Gesamtwert</p></div></header>
+<div class="sample-strip"><p class="kicker">COCKPIT &amp; FAHRPLAN</p><div><button id="sampleRead" class="quiet" type="button">Muster-PDF + CSV einlesen</button> <span id="importStatus" class="muted" aria-live="polite">Nur eingebaute Beispieldateien</span></div></div><div id="stats" class="stats" aria-label="Kennzahlen"></div>
+<div class="sample-strip"><div><label class="quiet" for="localCsv">Eigene Positions-CSV lokal öffnen</label> <input type="file" id="localCsv" accept=".csv,text/csv" class="local-file"> <button id="resetLocal" type="button" class="quiet">Demo zurücksetzen</button></div><span id="localStatus" class="muted" aria-live="polite">Vorlage unter PDF &amp; Belege. Keine Datei wird hochgeladen oder gespeichert.</span></div><nav class="subnav" role="tablist" aria-label="Depotansicht"><button id="t0" class="tab" role="tab" aria-controls="content" aria-selected="true">Positionen</button><button id="t1" class="tab" role="tab" aria-controls="content" aria-selected="false">Buchungen</button><button id="t2" class="tab" role="tab" aria-controls="content" aria-selected="false">Performance</button><button id="t3" class="tab" role="tab" aria-controls="content" aria-selected="false">Qualität</button><button id="t4" class="tab" role="tab" aria-controls="content" aria-selected="false">Aufteilung</button><button id="t5" class="tab" role="tab" aria-controls="content" aria-selected="false">Fahrplan &amp; Prüfung</button><button id="t6" class="tab" role="tab" aria-controls="content" aria-selected="false">Gewichtung im Modell</button><button id="t7" class="tab" role="tab" aria-controls="content" aria-selected="false">PDF &amp; Belege</button></nav>
+<div id="content" role="tabpanel" aria-labelledby="t0" tabindex="0"></div><noscript>Für die Offline-Simulation muss JavaScript im Browser aktiv sein.</noscript>
+</main><footer><div class="wrap">GARIKA LAB · Öffentliche Demo mit erfundenen Daten. Eigene CSVs werden nur im aktuellen Tab verarbeitet. Keine Speicherung oder Übertragung.</div></footer>
+<script>(function app(){
+"use strict";
+const demoRows=[
+ ["Fenlora Antriebe","Industrie",24,45,51,2.4,16,12],
+ ["Nivaro Messtechnik","Industrie",18,37,42,1.9,19,11],
+ ["Tessuvia Software","Technologie",16,75,68,2.8,24,17],
+ ["Orvelin Optik","Technologie",14,64,78,3.8,22,18],
+ ["Marovex Netze","Energie",30,29,34,2.2,15,9],
+ ["Velunor Speicher","Energie",20,42,36,1.4,24,8],
+ ["Ilvara Diagnostik","Gesundheit",12,88,92,4.6,20,20],
+ ["Ceravon Labortechnik","Gesundheit",17,56,63,3.1,17,13],
+ ["Lunvessa Verbrauchsgüter","Konsum",28,24,25,1.7,14,10],
+ ["Dorevia Verpackungen","Konsum",21,31,29,1.8,15,9]
+].map(([name,sector,units,cost,price,eps,exitPE,margin],i)=>({id:"SIM-"+String(i+1).padStart(2,"0"),name,sector,units,cost,price,eps,exitPE,margin,value:units*price,invested:units*cost}));
+const sum=(list,f)=>list.reduce((v,r)=>v+f(r),0);
+let rows=demoRows,total=0,invested=0,gain=0;
+const eur=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"});
+const num=new Intl.NumberFormat("de-DE",{maximumFractionDigits:2});
+const money=n=>eur.format(n), pct=n=>num.format(n*100)+" %", signed=(n,f)=>(n>0?"+":"")+f(n), tone=n=>n<0?"negative":n>0?"positive":"muted";
+const byid=id=>document.getElementById(id);
+const E=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt!==undefined)a.textContent=txt;return a;};
+const title=(t,p)=>{const section=E("section","card");section.append(E("h2","",t),E("p","muted desc",p));return section;};
+function table(headers,data){
+ const box=E("div","table-scroll");box.tabIndex=0;box.setAttribute("role","region");box.setAttribute("aria-label","Tabelle, horizontal scrollbar");
+ const grid=E("table"), head=E("thead"), hr=E("tr");
+ headers.forEach(h=>{const cell=E("th","",h);cell.scope="col";hr.append(cell);});head.append(hr);grid.append(head);
+ const body=E("tbody");
+ data.forEach((ls,i)=>{const tr=E("tr"); tr.dataset.row=String(i+1);ls.forEach((value,k)=>{const [txt,cls]=Array.isArray(value)?value:[value,""];const c=E(k===0?"th":"td",cls,txt);if(k===0)c.scope="row";tr.append(c);});body.append(tr);});
+ grid.append(body);box.append(grid);return box;
+}
+function stat(label,value,note,cls){const c=E("article","stat");c.append(E("span","",label),E("strong",cls||"",value),E("small","muted",note));return c;}
+function refreshTotals(){total=sum(rows,r=>r.value);invested=sum(rows,r=>r.invested);gain=total-invested;byid("total").textContent=money(total);
+byid("stats").replaceChildren(stat("Aktienwert",money(total),mode==="demo"?"Simulierter Stichtag":"Stichtagswerte aus CSV"),stat("Einstand gesamt",money(invested),mode==="demo"?"Fiktive Käufe":"Einstand laut CSV"),stat("Kursgewinn",signed(gain,money),"Nicht realisiert",tone(gain)),stat("Kursrendite",signed(gain/invested,pct),"Gegenüber Einstand",tone(gain)),stat("Positionen",String(rows.length),mode==="demo"?"Alles erfundene Aktien":"Nur in diesem Tab"));}
+let sort="value";
+function positions(){
+ const area=title("Deine Positionen",mode==="demo"?"10 erfundene Unternehmen, keine realen Ticker. Alle Werte in Euro.":"CSV-Snapshot in EUR. Preise aus deiner Datei, keine Live-Kurse.");
+ const label=E("label","sort","Sortieren ");const select=E("select");
+ for(const [v,t] of [["value","Nach Marktwert"],["gain","Nach Kursrendite"],["id","Nach Simulations-ID"]]){const opt=E("option","",t);opt.value=v;select.append(opt);}
+ select.value=sort;label.append(select);area.append(label);
+ const body=E("div");area.append(body);
+ function update(){
+ const sorted=[...rows].sort((a,b)=>sort==="value"?b.value-a.value:sort==="gain"?b.value/b.invested-a.value/a.invested:a.id.localeCompare(b.id));
+ body.replaceChildren(table(["Aktie","Branche","Stück","Einstand / Stk.","Sim. Kurs","Marktwert","Gewicht","Kursrendite"],sorted.map(r=>[
+  r.name+" · "+r.id,r.sector,String(r.units),money(r.cost),money(r.price),money(r.value),pct(r.value/total),[signed(r.value/r.invested-1,pct),tone(r.value-r.invested)]
+ ]))); }
+ select.addEventListener("change",()=>{sort=select.value;update();});update();return area;
+}
+function bookings(){
+ const area=title("Fiktive Buchungen","Ein simulierter Anfangskauf pro Position. Keine späteren Buchungen, keine Dividenden.");
+ area.append(table(["Vorgang","Art","Stück","Kurs je Stück","Kaufbetrag"],rows.map(r=>[r.id+" · "+r.name,"Anfangskauf",String(r.units),money(r.cost),money(r.invested)])));return area;
+}
+function performance(){
+ const area=title("Ergebnis deiner heutigen Positionen","Simulierter Verlauf ohne Einzahlungen nach dem Start, Dividenden, Gebühren oder Steuern. Kein Vergleich mit echten Marktdaten.");
+ const progress=[0,.18,.06,.36,.25,.61,.4,.79,.68,1].map(f=>invested+gain*f);
+ const range=Math.max(...progress)-Math.min(...progress)||1;
+ const coords=progress.map((v,i)=>[64+i*81,186-(v-Math.min(...progress))/range*124]);
+ const svg=E("div","chart");const ns="http://www.w3.org/2000/svg";
+ const shape=(tag,attrs,txt)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(txt)n.textContent=txt;return n;};
+ const sv=shape("svg",{viewBox:"0 0 865 225",role:"img","aria-label":"Fiktiver Vermögensverlauf von "+money(invested)+" bis "+money(total)});
+ for(let y=62;y<=186;y+=31)sv.append(shape("line",{x1:64,x2:793,y1:y,y2:y,class:"gridline"}));
+ sv.append(shape("polyline",{points:coords.map(x=>x.join(",")).join(" "),class:"series"}));
+ coords.forEach(([x,y],i)=>sv.append(shape("circle",{cx:x,cy:y,r:3,class:"point"}),shape("text",{x,y:211,"text-anchor":"middle",class:"chart-label"},"M"+i)));
+ sv.append(shape("text",{x:793,y:43,"text-anchor":"end",class:"chart-label"},money(total)));
+ svg.append(sv);area.append(svg,table(["Stand","Simulierter Wert","Seit Start"],[["Start",money(invested),pct(0)],["Monat 9",money(total),signed(gain/invested,pct)]]));return area;
+}
+function quality(){
+ const area=title("Qualität & Bewertung","Die Kennzahlen sind frei erfunden. Keine V4-Prüfung, kein Ranking und keine Kaufempfehlungen.");
+ area.append(table(["Aktie","Branche","Gewinn / Aktie","Sim. KGV","Operative Marge"],rows.map(r=>[r.name,r.sector,money(r.eps),num.format(r.price/r.eps),num.format(r.margin)+" %"])));return area;
+}
+function allocation(){
+ const area=title("Wo das Testdepot investiert ist",mode==="demo"?"Gewichte nach simuliertem Marktwert. Keine ETFs, keine Krypto- oder Cash-Positionen.":"Gewichte aus den Marktwerten im lokalen CSV-Snapshot.");
+ const buckets=[...new Set(rows.map(r=>r.sector))].map(sector=>[sector,sum(rows.filter(r=>r.sector===sector),r=>r.value)]).sort((a,b)=>b[1]-a[1]);
+ for(const [name,v] of buckets){const bar=E("div","bar-row");const meter=E("meter");meter.min=0;meter.max=1;meter.value=v/total;meter.setAttribute("aria-label",name);bar.append(E("strong","",name),meter,E("span","",pct(v/total)+" · "+money(v)));area.append(bar);}
+ return area;
+}
+function plan(){
+ const area=title("Fahrplan & Prüfung","Reine Modellrechnung: Der simulierte Gewinn je Aktie wächst mit deiner Eingabe. Bewertet wird am Ende mit einem je Musterfirma frei gesetzten KGV. Keine Käufe, Dividenden, Gebühren oder Steuern.");
+ const controls=E("div","controls");
+ const input=(name,n,min,max,step)=>{const l=E("label","",name),i=E("input");i.type="number";i.min=min;i.max=max;i.step=step;i.value=n;l.append(i);controls.append(l);return i;};
+ const years=input("Jahre",3,1,20,1),growth=input("Gewinnwachstum pro Jahr (%)",5,-50,50,1);
+ const results=E("div");results.setAttribute("aria-live","polite");area.append(controls,results);
+ function update(){
+ const y=years.valueAsNumber,g=growth.valueAsNumber/100;
+ if(!Number.isInteger(y)||y<1||y>20||!Number.isFinite(g)||g<-.5||g>.5){results.replaceChildren(E("p","negative","Bitte 1 bis 20 Jahre und −50 bis +50 % eingeben."));return;}
+ const vals=rows.map(r=>[r,r.units*r.eps*(1+g)**y*r.exitPE]);const end=sum(vals,x=>x[1]);
+ results.replaceChildren(E("p","plan-result","Simulierter Endwert: "+money(end)+" · "+signed((end/total)**(1/y)-1,pct)+" p.a. gegenüber dem Demo-Startwert"),
+ table(["Aktie","Startwert","End-KGV","Modell-Endwert"],vals.map(([r,v])=>[r.name,money(r.value),String(r.exitPE),money(v)])));
+ }
+ years.addEventListener("input",update);growth.addEventListener("input",update);update();return area;
+}
+
+const mockPdfText=["FIKTIVER DEPOTAUSZUG - KEIN BROKERDOKUMENT","GARIKA LAB | SYNTHETISCHE DEMO | EUR",
+ ...demoRows.map(r=>`${r.id} | ${r.units} | ${r.price.toFixed(2)} | ${r.value.toFixed(2)}`),
+ `TOTAL | ${sum(demoRows,r=>r.value).toFixed(2)}`];
+const mockCsv=["status,id,art,stueck,preis,waehrung",...demoRows.map(r=>`FIKTIV,${r.id},KAUF,${r.units},${r.cost.toFixed(2)},EUR`)].join("\r\n")+"\r\n";
+function makePdf(lines){
+ const esc=s=>s.replace(/[\\()]/g,ch=>"\\"+ch);
+ const payload="BT\n/F1 11 Tf\n50 780 Td\n15 TL\n"+lines.map((l,i)=>(i?"T* ":"")+"("+esc(l)+") Tj").join("\n")+"\nET\n";
+ const objects=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>","<< /Length "+payload.length+" >>\nstream\n"+payload+"endstream"];
+ let text="%PDF-1.4\n",offsets=[0];objects.forEach((s,i)=>{offsets.push(text.length);text+=(i+1)+" 0 obj\n"+s+"\nendobj\n";});
+ const at=text.length;text+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+at+"\n%%EOF\n";
+ return text;
+}
+const samplePdf=makePdf(mockPdfText);
+function reconcile(pdf,csv){
+ const records=[...pdf.matchAll(/\((SIM-\d{2}) \| (\d+) \| ([\d.]+) \| ([\d.]+)\) Tj/g)].map(([,id,u,p,v])=>({id,u:Number(u),p:Number(p),v:Number(v)}));
+ const declared=Number(pdf.match(/\(TOTAL \| ([\d.]+)\) Tj/)?.[1]);
+ const [header,...lines]=csv.trim().split(/\r?\n/);
+ const ledger=lines.map(l=>{const [flag,id,kind,u,p,currency]=l.split(",");return {flag,id,kind,u:Number(u),p:Number(p),currency};});
+ const expected=new Map(demoRows.map(r=>[r.id,r]));
+ const unique=list=>new Set(list.map(r=>r.id)).size===demoRows.length;
+ const equal=(a,b)=>Math.round(a*100)===Math.round(b*100);
+ const ok=header==="status,id,art,stueck,preis,waehrung"&&records.length===10&&ledger.length===10&&unique(records)&&unique(ledger)&&Number.isFinite(declared)&&equal(sum(records,r=>r.v),declared)&&records.every(p=>{
+  const l=ledger.find(x=>x.id===p.id), ref=expected.get(p.id);
+  return l&&ref&&l.flag==="FIKTIV"&&l.kind==="KAUF"&&l.currency==="EUR"&&p.u===l.u&&p.u===ref.units&&equal(p.p*p.u,p.v)&&equal(l.p,ref.cost)&&equal(p.p,ref.price);
+ });
+ return {records,ledger,declared,ok,bookValue:sum(ledger,r=>r.u*r.p)};
+}
+let importResult=null;
+function exampleLink(name,data,mime){
+ const a=E("a","quiet",name);a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name.startsWith("Depot")?"MUSTER-Depotauszug.pdf":name.startsWith("Positions")?"MUSTER-Positionen.csv":"MUSTER-Buchungen.csv";return a;
+}
+const pdfLink=exampleLink("Depot-PDF herunterladen",samplePdf,"application/pdf");
+const csvLink=exampleLink("Buchungs-CSV herunterladen",mockCsv,"text/csv;charset=utf-8");
+function readSamples(){
+ importResult=reconcile(samplePdf,mockCsv);
+ byid("importStatus").textContent=importResult.ok?"10 PDF-Positionen und 10 CSV-Buchungen abgeglichen":"Musterabgleich fehlgeschlagen";
+ byid("importStatus").className=importResult.ok?"positive":"negative";
+}
+function filesView(){
+ const area=title("PDF & Belege","Zwei eingebaute, selbst erzeugte Musterdateien. Kein Brokerdokument und kein Import für externe PDFs.");
+ const toolbar=E("div","sample-tools");const button=E("button","quiet","Beide Muster einlesen");button.type="button";toolbar.append(button,pdfLink,csvLink);area.append(toolbar);
+ const tpl=exampleLink("Positions-CSV-Vorlage herunterladen",demoPositionCsv,"text/csv;charset=utf-8");area.append(tpl);if(mode==="local"){toolbar.remove();area.append(E("p","muted desc","Deine CSV enthält nur Stichtagspositionen. Die Musterbelege gehören nicht zu deinem Depot."));return area;} const out=E("div");out.setAttribute("aria-live","polite");area.append(out);
+ function render(){
+  if(!importResult){out.replaceChildren(E("p","muted desc","Noch nicht eingelesen. Die Positionsansicht zeigt bereits das synthetische Ausgangsdepot."));return;}
+  const a=importResult;
+  out.replaceChildren(table(["Quelle","Eingelesen","Summe","Prüfung"],[
+   ["Muster-Depot-PDF",a.records.length+" Positionen",money(a.declared),"Marktwert laut Muster-PDF"],
+   ["Muster-Buchungs-CSV",a.ledger.length+" Käufe",money(a.bookValue),"Einstand aus CSV-Buchungen"],
+   ["Abgleich",a.ok?"Bestanden":"Abweichung",a.ok?money(a.declared-a.bookValue):"–","Stückzahlen je Simulations-ID und PDF-Gesamtsumme geprüft"]
+  ]));
+ }
+ button.onclick=()=>{readSamples();render();};render();return area;
+}
+function weightsView(){
+ const area=title("Gewichtung heute und im Modell","Vergleich für einen frei erfundenen Horizont von sechs Jahren und 5 % jährliches Gewinnwachstum. Kein Zieldepot und keine Empfehlung.");
+ const projected=rows.map(r=>[r,r.units*r.eps*(1.05**6)*r.exitPE]).sort((a,b)=>b[1]-a[1]);
+ const end=sum(projected,x=>x[1]);
+ area.append(table(["Aktie","Wert heute","Gewicht heute","Modell-Endwert","Gewicht im Modell"],projected.map(([r,v])=>[r.name,money(r.value),pct(r.value/total),money(v),pct(v/end)])));return area;
+}
+byid("sampleRead").onclick=()=>{readSamples();show(7);};
+
+
+let mode="demo", loadVersion=0;
+const inputCSV=byid("localCsv"), notice=byid("localStatus");
+const schema=["id","name","sector","units","cost_eur","price_eur"];
+const demoPositionCsv=[schema.join(","),...demoRows.map(r=>[r.id,r.name,r.sector,r.units,r.cost.toFixed(2),r.price.toFixed(2)].join(","))].join("\r\n")+"\r\n";
+function parseLocal(text){
+ const raw=text.replace(/^\uFEFF/,""), head=raw.split(/\r?\n/,1)[0].trim();
+ const sep=head===schema.join(";")?";":",";
+ if(head!==schema.join(sep))throw Error("Falsche Kopfzeile. Nutze die Positions-CSV-Vorlage.");
+ const records=[];let row=[],value="",quoted=false,closed=false;
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];
+  if(quoted){if(c==='"'&&raw[i+1]==='"'){value+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else{value+=c;}continue;}
+  if(c===sep){row.push(value.trim());value="";closed=false;continue;}
+  if(c==="\r"||c==="\n"){if(c==="\r"&&raw[i+1]==="\n")i++;row.push(value.trim());if(row.some(Boolean))records.push(row);row=[];value="";closed=false;continue;}
+  if(closed){if(c===" "||c==="\t")continue;throw Error("Ungültige CSV-Anführungszeichen.");}
+  if(c==='"'){if(value.trim())throw Error("Ungültige CSV-Anführungszeichen.");value="";quoted=true;}else value+=c;
+ }
+ if(quoted)throw Error("Ein CSV-Feld ist nicht geschlossen.");
+ row.push(value.trim());if(row.some(Boolean))records.push(row);
+ const heading=records.shift();
+ if(heading?.join(",")!==schema.join(",")||!records.length||records.length>500)throw Error("Bitte 1 bis 500 Positionen im Vorlagenformat verwenden.");
+ const seen=new Set();
+ const readN=(s,digits)=>{const v=sep===";"?s.replace(",","."):s;return new RegExp("^\\d{1,9}(?:\\.\\d{1,"+digits+"})?$").test(v)?Number(v):NaN;};
+ return records.map((r,i)=>{
+  const [id,name,sector,q,c,p]=r;
+  if(r.length!==6||!id||id.length>64||!name||name.length>120||!sector||sector.length>80||seen.has(id.toLowerCase()))throw Error("Zeile "+(i+2)+": Felder fehlen, sind zu lang oder die ID ist doppelt.");
+  const units=readN(q,6),cost=readN(c,4),price=readN(p,4),value=units*price,invested=units*cost;
+  if(![units,cost,price].every(Number.isFinite)||units<=0||cost<=0||price<=0||value>1e10||invested>1e10)throw Error("Zeile "+(i+2)+": Stückzahl, Einstand und Kurs müssen gültige positive Zahlen sein.");
+  seen.add(id.toLowerCase());return {id,name,sector,units,cost,price,value,invested};
+ });
+}
+function applyRows(next,source){
+ rows=next;mode=source;refreshTotals();byid("modeBadge").textContent=mode==="demo"?"DEMO · KEINE ECHTDATEN":"LOKAL · NICHT GESPEICHERT";
+ byid("modeIntro").textContent=mode==="demo"?"Simuliertes Depot · 10 erfundene Aktien":"Lokaler Snapshot · "+rows.length+" Positionen · Kurse aus der CSV";
+ byid("valueLabel").textContent=mode==="demo"?"Simulierter Gesamtwert":"Marktwert laut CSV";
+ byid("sampleRead").disabled=mode!=="demo";
+ document.querySelectorAll(".tab").forEach((b,i)=>{b.hidden=mode==="local"&&[1,2,3,5,6].includes(i);});
+}
+async function handleLocal(file){
+ const version=++loadVersion;
+ try{
+  if(!file?.name?.toLowerCase().endsWith(".csv")||file.size>512*1024)throw Error("Bitte eine CSV-Datei bis 512 KB wählen.");
+  const data=parseLocal(await file.text());
+  if(version!==loadVersion)return;
+  applyRows(data,"local");importResult=null;byid("importStatus").textContent="Demo-Muster sind getrennt";byid("importStatus").className="muted";
+  notice.className="positive";notice.textContent=data.length+" Positionen lokal geladen. Summen und Gewichte sind neu berechnet.";
+  show(0);
+ }catch(e){if(version===loadVersion){notice.className="negative";notice.textContent=e.message+" Die bisherige Ansicht bleibt erhalten.";show(7);}}
+}
+inputCSV.addEventListener("change",()=>{const f=inputCSV.files?.[0];inputCSV.value="";if(f)void handleLocal(f);});
+byid("resetLocal").addEventListener("click",()=>{++loadVersion;inputCSV.value="";importResult=null;applyRows(demoRows,"demo");byid("importStatus").textContent="Nur eingebaute Beispieldateien";byid("importStatus").className="muted";notice.className="muted";notice.textContent="Demo wiederhergestellt. Lokale Daten sind aus dem Tab entfernt.";show(0);});
+
+const views=[positions,bookings,performance,quality,allocation,plan,weightsView,filesView],tabs=[...document.querySelectorAll(".tab")],panel=byid("content");
+function show(i,focus){
+ tabs.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===i));b.tabIndex=j===i?0:-1;});
+ panel.setAttribute("aria-labelledby",tabs[i].id);panel.replaceChildren(views[i]());if(focus)tabs[i].focus();
+}
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>show(i));b.addEventListener("keydown",ev=>{const open=tabs.map((b,k)=>b.hidden?-1:k).filter(k=>k>=0),at=open.indexOf(i);let j;if(ev.key==="ArrowRight")j=open[(at+1)%open.length];else if(ev.key==="ArrowLeft")j=open[(at+open.length-1)%open.length];else if(ev.key==="Home")j=open[0];else if(ev.key==="End")j=open.at(-1);else return;ev.preventDefault();show(j,true);});});
+byid("theme").addEventListener("click",()=>{const active=document.documentElement.classList.toggle("dark");byid("theme").textContent=active?"Hell":"Dunkel";byid("theme").setAttribute("aria-pressed",String(active));});
+refreshTotals();show(0);
+})();</script></body></html>
