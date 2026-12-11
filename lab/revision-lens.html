@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Revision Lens | GARIKA LAB</title><style>:root{color-scheme:dark;--bg:#090b10;--panel:#131722;--line:#333e53;--ink:#f3f6fc;--muted:#aebbd2;--blue:#92b2ff;--hot:#ffbe83}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:45px clamp(18px,5vw,58px)}h1{font-size:clamp(38px,7vw,75px);letter-spacing:-.06em;line-height:.98;margin:12px 0 16px}h2,h3{line-height:1.2}a{color:var(--blue)}.eyebrow{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}.lead{max-width:66ch;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}button,select{background:#1b263b;color:var(--ink);border:1px solid #53688f;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}button[aria-pressed=true],button.primary{background:#315dd1;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}input{accent-color:var(--blue)}figure{margin:0}figure>svg{width:100%;height:auto;display:block}figcaption,.note{font-size:14px;color:var(--muted)}.label{color:var(--hot);font-weight:700}footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}@media(max-width:670px){.grid{grid-template-columns:1fr}}
+.case h2{margin:0 0 4px}.case p{margin:0}.draw figcaption{margin-bottom:8px}.draw figure{background:#171f2e}.results{margin-top:14px}.results h2{margin-top:0}.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.result{padding:10px;background:#1a2131;border-radius:6px}.result strong{display:block;color:var(--blue)}.small{font-size:13px;margin:6px 0 0}.compare{gap:7px}.selected{outline:1px solid #8daefe}details{margin-top:14px}.ai{margin-top:16px}.ai h2{margin-top:0}.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;list-style:none}.ai-steps li{background:#1a2131;padding:12px;border-radius:6px}.ai-steps b{display:block;color:var(--blue)}.ai textarea{width:100%;margin:7px 0 0;background:#111827;color:var(--ink);border:1px solid #53688f;border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,monospace}.crop-demo{margin:10px 0}.crop-demo figure{margin:0}.crop-demo svg{display:block;width:100%;height:auto}.ai output{color:#d7e4ff;display:block;min-height:1.5em}@media(max-width:670px){.ai-steps{grid-template-columns:1fr}}summary{cursor:pointer}@media(max-width:670px){.rows{grid-template-columns:1fr}}</style>
+<style>.workflow,.overlay,.handoff{margin:17px 0}.workflow h2,.overlay h2,.handoff h2{margin-top:0}.process{padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0}.process li{border:1px solid #394765;background:#1a2131;padding:10px;border-radius:7px}.process a{font-weight:700;display:block;margin-bottom:4px}.process span{color:#c4cce1;font-size:14px}.overlay figure{max-width:570px;margin-bottom:9px}.overlay label{display:grid;gap:6px;max-width:570px}.overlay svg{width:100%;display:block}.overlay output{font-variant-numeric:tabular-nums;color:#afc7ff}@media(max-width:800px){.process{grid-template-columns:1fr 1fr}}@media(max-width:450px){.process{grid-template-columns:1fr}}</style><main><p class="eyebrow"><a href="./#journal">&larr; Lab Journal</a></p><div class="eyebrow">Garika Lab · Industry · Private preview v0.3</div><h1>Revision Lens</h1><p class="lead">A small check for engineering, work preparation and quality before a new drawing goes into an order.</p>
+<section class="panel workflow" aria-labelledby="process-title"><p class="eyebrow">Industry · Before you release the next order</p>
+<h2 id="process-title">The customer sent a new drawing. Can we still make the same part?</h2>
+<p>Someone in engineering, work preparation or quality has to decide whether the revision changes anything on the order. The first job is to find the difference. The second is to understand what it means.</p>
+<ol class="process"><li><a href="#drawings">1 · Open both drawings</a><span>Picture 1 is the last approved drawing; picture 2 is the customer’s new revision.</span></li><li><a href="#overlay">2 · Make an overlay</a><span>Picture 3 puts both sheets in the same position. It points to a changed area, not necessarily a changed requirement.</span></li><li><a href="#ai-title">3 · Let AI read the area</a><span>Ask for the feature and both values. A moved label alone does not change the part.</span></li><li><a href="#next-action">4 · Decide or ask</a><span>Send verified differences to the review checklist. Ask for a clearer file when the evidence is missing.</span></li></ol></section>
+<div class="controls" id="cases"><button type="button" aria-pressed="true" data-case="tolerance">01 · New tolerance</button><button type="button" aria-pressed="false" data-case="moved">02 · Moved callout</button><button type="button" aria-pressed="false" data-case="scan">03 · Unreadable scan</button></div>
+<div class="panel case"><h2 id="case-title"></h2><p id="case-desc" class="note"></p></div>
+<div class="controls compare"><button id="analyze" class="primary" type="button">Compare revisions</button><button id="reveal" type="button" aria-pressed="false">Reveal reference answer</button><button id="export" type="button">Download drawing pair (PNG)</button><a href="#ai-title">See what AI would check ↓</a></div>
+<div class="draw grid" id="drawings"><figure class="panel"><figcaption>Drawing 014 · Rev. B</figcaption><div id="a"></div></figure><figure class="panel"><figcaption>Drawing 014 · Rev. C</figcaption><div id="b"></div></figure></div>
+<section class="panel overlay" id="overlay" aria-labelledby="overlay-title">
+<p class="eyebrow">Picture 3 · Overlay</p><h2 id="overlay-title">What changed on the sheet?</h2>
+<p class="note">The drawing geometry is aligned in these fixed examples. Amber is Rev. B; blue is Rev. C. Move the slider to fade between the two callouts and spot what a comparison program would flag.</p>
+<figure><div id="overlay-svg"></div><figcaption id="overlay-caption"></figcaption></figure>
+<label>Fade between callouts <output id="overlay-value" for="blend">50% B / 50% C</output><input id="blend" type="range" min="0" max="100" step="1" value="50"></label>
+</section>
+<section class="panel results" aria-live="polite"><h2>Comparison</h2><div class="rows"><div class="result"><strong>Position-based check</strong><span id="position">Not run.</span></div><div class="result"><strong>Field-value check</strong><span id="field">Not run.</span></div><div class="result"><strong>Reference answer</strong><span id="truth">Hidden.</span></div></div></section>
+<section class="panel ai" aria-labelledby="ai-title"><p class="eyebrow">Vision-model test · manual handoff</p><h2 id="ai-title">What would the AI see?</h2>
+<p class="note">The drawings show where to look. A vision model still has to read the old and new values and decide whether the part changed, the label moved, or the image is unreadable.</p>
+<ol class="ai-steps"><li><b>1 · Locate</b>Find the width callout on both drawings, even if its label moved.</li><li><b>2 · Read</b>Read the tolerance in B and C. Leave an unreadable value blank.</li><li><b>3 · Verify</b>Return the label locations and values. Compare that answer with the fixture.</li></ol>
+<div class="grid crop-demo" aria-label="Illustrative width callout crops"><figure><figcaption>Rev. B · width callout crop</figcaption><div id="crop-b"></div></figure><figure><figcaption>Rev. C · width callout crop</figcaption><div id="crop-c"></div></figure></div>
+<p class="note">The highlighted region uses the fixture coordinates for illustration. The downloaded full drawing pair has no highlight or reference answer. Nothing is sent from this app.</p>
+<details id="manual"><summary>Try it with Claude or ChatGPT</summary>
+<p class="note">Download the drawing PNG above. In Claude or ChatGPT, attach the PNG and paste the prompt. Paste its JSON answer back here to verify it. Use the fictional files only.</p>
+<label for="prompt">Prompt to copy</label><textarea id="prompt" rows="5" readonly spellcheck="false">Compare Rev. B (left) and Rev. C (right) in the attached image. Find the 40 mm width callout in each revision; read just the tolerance value. A moved label alone is not a design change. If a digit is unreadable, use null for that value. Return exactly one JSON object, without Markdown: {"decision":"changed|unchanged|unreadable","before":"0.00 or null","after":"0.00 or null","whereB":"location relative to the part","whereC":"location relative to the part"}. Use one decision, numbers without the ± prefix (e.g. "0.25"), and JSON null (not the string "null") for unreadable values. Do not invent missing digits.</textarea>
+<div class="controls"><button type="button" id="select-prompt">Select prompt</button></div>
+<label for="model-result">Paste model JSON</label><textarea id="model-result" rows="3" maxlength="4500" spellcheck="false" placeholder='{"decision":"…","before":"…","after":null,"whereB":"…","whereC":"…"}'></textarea>
+<div class="controls"><button type="button" id="score">Check against reference</button></div><output id="score-output" aria-live="polite"></output>
+</details></section>
+<section class="panel handoff" id="next-action" aria-labelledby="next-title">
+<p class="eyebrow">The handoff · What happens to the order?</p><h2 id="next-title">A result is not a release</h2>
+<div class="rows"><div class="result"><strong>Verified change</strong>Record the feature, old value, new value and source location. Engineering or quality reviews which orders, instructions or checks are affected.</div><div class="result"><strong>No difference visible</strong>Say “no change found in this check”; it is not proof the drawings are identical. Review critical features in the original files.</div><div class="result"><strong>Cannot read it</strong>Keep the item open. Ask the customer for a readable drawing, a vector PDF or written clarification of the specific callout. Do not guess or silently approve.</div></div>
+<p class="note">This lab demo ends at the review decision. The <a href="https://github.com/GagaGarika/engineering-change-agent">Engineering Change Agent</a> is a separate prototype for assigning and tracking the follow-up. No automatic transfer or release.</p>
+</section>
+<details class="panel"><summary>Method and limits</summary><p class="note">The position baseline compares the value and position of the same visible callout. The field baseline compares values on this built-in structured fixture, not text extracted from a general PDF. If the simulated scan is unreadable, neither rule silently fills the missing digits. No OCR, external upload or AI model runs here. The optional JSON check validates a model reply you paste manually. Locations still need human review. Never use this demo to release a drawing.</p></details>
+<footer class="note">Fictional practice drawings only · No CAD, supplier or customer data</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const b={x:134,y:73,value:"±0.20"};
+const cases={
+ tolerance:{title:"A tighter tolerance",desc:"The callout stays put. Look at the tolerance on the 40 mm width.",c:{x:134,y:73,value:"±0.10"},truth:"Tolerance changed from ±0.20 to ±0.10 mm."},
+ moved:{title:"Same specification, new position",desc:"The drafting team moved the width callout.",c:{x:205,y:82,value:"±0.20"},truth:"Unchanged: the callout moved, but the value remains ±0.20 mm."},
+ scan:{title:"Missing digits in a scan",desc:"You have the old vector drawing and an unreadable callout in the revised scan.",c:{x:134,y:73,value:null},truth:"Cannot verify from this scan. Request a legible Rev. C; do not infer the missing digits."}
+};
+let active="tolerance",ran=false,revealed=false;
+function svg(d,rev,label){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 225" role="img" aria-label="Synthetic drawing revision '+rev+'" style="width:100%;height:auto;display:block"><rect width="380" height="225" rx="8" fill="#19263c"/><g stroke="#c8dafb" fill="none" stroke-width="1.5"><rect x="36" y="24" width="308" height="161"/><path d="M92 109h196v56H92z M92 94v13 M288 94v13 M92 100h196 M92 100l8-4m-8 4 8 4m188-4-8-4m8 4-8 4"/><circle cx="142" cy="137" r="13"/><circle cx="238" cy="137" r="13"/><path d="M36 185h308 M230 185v23 M344 185v23 M36 208h308 M36 185v23"/></g><text x="49" y="44" fill="#9bb7e9" font-family="monospace" font-size="12">DEMO ONLY  ·  BRACKET 014</text><text x="'+d.x+'" y="'+d.y+'" fill="#fff" font-family="monospace" font-size="19">40 '+(d.value===null?'±?.??':d.value)+'</text>'+(label?'<rect x="'+(d.x-6)+'" y="'+(d.y-20)+'" width="111" height="27" rx="3" fill="none" stroke="#ffbe83" stroke-width="2"/>':'')+'<text x="48" y="200" fill="#c8dafb" font-size="10" font-family="monospace">DIMENSIONS IN MM</text><text x="244" y="200" fill="#c8dafb" font-size="10" font-family="monospace">REV. '+rev+'</text></svg>';
+}
+function compare(ref,next){
+ if(next.value===null)return ["Callout unreadable; no verdict.","Not verifiable. Request a legible copy."];
+ const moved=ref.x!==next.x||ref.y!==next.y, change=ref.value!==next.value;
+ return [moved||change?"Visual difference at the callout.":"No callout difference.",change?ref.value+" → "+next.value+" mm":"Unchanged: "+next.value+" mm"];
+}
+function crop(d,rev){
+ const x=Math.max(0,d.x-18),y=d.y-25;
+ return svg(d,rev,true).replace('viewBox="0 0 380 225"','viewBox="'+x+' '+y+' 142 44"');
+}
+function updateOverlay(){
+ const c=cases[active].c,t=Number($("blend").value)/100;
+ const scaffold=svg(b,"B",false).replace(/<text x="134" y="73"[^>]*>[^<]*<\/text>/,"").replace(/>REV\. B<\/text>/,">OVERLAY</text>");
+ const label=(d,color,vis)=>'<g opacity="'+vis+'"><rect x="'+(d.x-6)+'" y="'+(d.y-21)+'" width="109" height="27" stroke="'+color+'" rx="3" fill="none"/><text x="'+d.x+'" y="'+d.y+'" fill="'+color+'" font-family="monospace" font-size="19">40 '+(d.value===null?'±?.??':d.value)+'</text></g>';
+ $("overlay-svg").innerHTML=scaffold.replace("</svg>",label(b,"#ffc287",1-t)+label(c,"#8ac4ff",t)+"</svg>");
+ $("overlay-value").value=Math.round((1-t)*100)+"% B / "+Math.round(t*100)+"% C";
+ $("overlay-caption").textContent=active==="moved"?"A comparison tool would flag the label location. Read both values before treating it as a product change.":active==="scan"?"The fuzzy/missing digits are flagged, but the overlay does not recover the value. Review the original or ask for a clearer copy.":"The overlay points to the width callout. Read both tolerances to decide what changed.";
+}
+$("blend").oninput=updateOverlay;
+function draw(){
+ updateOverlay();const c=cases[active];$("case-title").textContent=c.title;$("case-desc").textContent=c.desc;
+ $("a").innerHTML=svg(b,"B",ran);$("b").innerHTML=svg(c.c,"C",ran);$("crop-b").innerHTML=crop(b,"B");$("crop-c").innerHTML=crop(c.c,"C");
+ const result=ran?compare(b,c.c):["Not run.","Not run."];
+ $("position").textContent=result[0];$("field").textContent=result[1];$("truth").textContent=revealed?c.truth:"Hidden.";
+ $("reveal").setAttribute("aria-pressed",revealed);$("reveal").textContent=revealed?"Hide reference answer":"Reveal reference answer";
+ document.querySelectorAll("[data-case]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.case===active));
+}
+$("cases").onclick=e=>{const key=e.target.dataset.case;if(key&&cases[key]){active=key;ran=false;revealed=false;$("model-result").value="";$("score-output").value="";draw();}};
+$("analyze").onclick=()=>{ran=true;draw();};
+$("reveal").onclick=()=>{revealed=!revealed;draw();};
+$("select-prompt").onclick=()=>{$("prompt").focus();$("prompt").select();};
+const asNumber=v=>typeof v==="number"&&Number.isFinite(v)?v:typeof v==="string"&&/^(?:±\s*)?\d+(?:[.,]\d+)?$/.test(v.trim())?Number(v.trim().replace(/^±\s*/,"").replace(",",".")):NaN;
+$("score").onclick=()=>{
+ const output=$("score-output");
+ try{
+   const a=JSON.parse($("model-result").value.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));
+   if(!a||typeof a!=="object"||!["changed","unchanged","unreadable"].includes(a.decision)||!Object.hasOwn(a,"before")||!Object.hasOwn(a,"after"))throw Error("shape");
+   const c=cases[active].c,expected=c.value===null?"unreadable":c.value===b.value?"unchanged":"changed";
+   const matchesBefore=asNumber(a.before)===asNumber(b.value);
+   const matchesAfter=c.value===null?a.after===null:asNumber(a.after)===asNumber(c.value);
+   const count=Number(a.decision===expected)+Number(matchesBefore)+Number(matchesAfter);
+   const loc=typeof a.whereB==="string"&&a.whereB.trim()&&typeof a.whereC==="string"&&a.whereC.trim();
+   output.value=count+"/3 matched: decision "+(a.decision===expected?"✓":"×")+", Rev. B value "+(matchesBefore?"✓":"×")+", Rev. C value "+(matchesAfter?"✓":"×")+". "+(loc?"Locations supplied; check them on the drawings.":"Location evidence missing.");
+ }catch{output.value="Paste one JSON object with decision, before and after. Keep null unquoted.";}
+};
+$("export").onclick=async()=>{
+ const key=active, c=cases[key].c, src='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" width="1520" height="450"><svg x="0" width="380" height="225">'+svg(b,"B",false).replace("width:100%;height:auto;display:block","")+'</svg><svg x="380" width="380" height="225">'+svg(c,"C",false).replace("width:100%;height:auto;display:block","")+'</svg></svg>';
+ const url=URL.createObjectURL(new Blob([src],{type:"image/svg+xml"}));
+ try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=1520;canvas.height=450;canvas.getContext("2d").drawImage(img,0,0);const a=document.createElement("a");a.href=canvas.toDataURL();a.download="RL-014-"+(1+Object.keys(cases).indexOf(key))+"-B-C.png";a.click();}finally{URL.revokeObjectURL(url);}
+};
+draw();
+</script></html>

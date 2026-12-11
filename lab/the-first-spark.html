@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>The First Spark | GARIKA LAB</title><style>:root{color-scheme:dark;--bg:#090b10;--panel:#131722;--line:#333e53;--ink:#f3f6fc;--muted:#aebbd2;--blue:#92b2ff;--hot:#ffbe83}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:45px clamp(18px,5vw,58px)}h1{font-size:clamp(38px,7vw,75px);letter-spacing:-.06em;line-height:.98;margin:12px 0 16px}h2,h3{line-height:1.2}a{color:var(--blue)}.eyebrow{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}.lead{max-width:66ch;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}button,select{background:#1b263b;color:var(--ink);border:1px solid #53688f;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}button[aria-pressed=true],button.primary{background:#315dd1;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}input{accent-color:var(--blue)}figure{margin:0}figure>svg{width:100%;height:auto;display:block}figcaption,.note{font-size:14px;color:var(--muted)}.label{color:var(--hot);font-weight:700}footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}@media(max-width:670px){.grid{grid-template-columns:1fr}}
+.scene{padding:0;overflow:hidden}.scene svg{display:block;width:100%;height:auto}.scene figcaption{padding:11px 15px}.stage{color:#dfe9ff;font-weight:700}.controls label{display:grid;gap:4px;flex:1 1 190px}.readout{display:flex;gap:9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.columns button{text-align:left;font-size:14px}.histogram svg{width:100%;height:auto;display:block}.history h2{margin-top:0}@media(max-width:670px){.columns{grid-template-columns:1fr 1fr}.scene figcaption{min-height:110px}}</style>
+<style>.gscene{padding:0;overflow:hidden}.gscene figcaption{padding:12px 15px}.gscene svg{display:block;width:100%;max-width:850px;height:auto;margin:auto}.gscene .readout{margin-top:5px}.gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}.gsteps button{padding:7px 8px;text-align:left;font-size:13px}.g-trials{margin:28px 0 18px}.g-trials summary{cursor:pointer;font-weight:700}@media(max-width:770px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:465px){.gsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><main><p class="eyebrow"><a href="./#journal">&larr; Lab Journal</a></p><div class="eyebrow">Garika Lab · Physics · Research notebook 2006 / interactive preview v0.3</div><h1>The First Spark</h1><p class="lead">An applied voltage sets up an electric field across a short gas gap. Follow a seed electron, a moving streamer head and the instant the gas becomes a conducting path.</p>
+<section aria-labelledby="guided-title" id="guided">
+<h2 id="guided-title">How daughter avalanches fill the gap</h2>
+<p class="lead">Watch the <strong>mother avalanche</strong> start, then follow three Photon → Electron → Daughter Avalanche events. The sequence takes about 30 seconds; you can pause or jump to each step.</p>
+<div id="g-buttons" class="gsteps"><button data-jump="7">01 Seed</button><button data-jump="21">02 Mother</button><button data-jump="37">03 Photon feedback</button><button data-jump="64">04 Daughters merge</button><button data-jump="87">05 Breakdown</button><button data-jump="97">06 Spark</button></div>
+<div class="controls"><button id="g-play" class="primary">Play slow sequence</button><label>Sequence progress <output id="g-time">0%</output><input id="g-seek" type="range" min="0" max="100" step="1" value="0"></label></div>
+<figure class="panel gscene"><svg viewBox="0 0 760 400" role="img" aria-labelledby="g-title"><title id="g-title">Slow schematic of mother and daughter avalanches building a plasma path</title>
+<defs><filter id="gGlow"><feGaussianBlur stdDeviation="10"/></filter><marker id="gArrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3L0 6Z" fill="#ffc48b"/></marker></defs>
+<rect width="760" height="400" fill="#11192a"/><path d="M210 59H550 M210 338H550" stroke="#7186b1" stroke-width="12" stroke-linecap="round"/>
+<g fill="#c6d9fc" font-size="17" font-family="monospace"><text x="216" y="34">− CATHODE</text><text x="216" y="368">+ ANODE</text></g>
+<path d="M153 286V109m0 0-5 10m5-10 5 10" fill="none" stroke="#8195be" stroke-width="1.5"/><g fill="#a5b8d9" font-size="12" font-family="monospace"><text x="22" y="186">APPLIED FIELD</text><text x="22" y="204">POINTS UP</text></g>
+<g id="g-discharge"></g></svg><figcaption><div id="g-step" class="stage" aria-live="polite"></div><div id="g-text"></div><div class="readout"><span style="color:#8ac8ff">● Electrons / mother avalanche</span><span style="color:#b4a0ff">● Daughter avalanches</span><span style="color:#ffc48b">● Positive ions / dashed photon paths</span></div></figcaption></figure>
+<p class="note">The electrode voltage sets the overall field. The positive ions left in the gas alter the field locally (space charge), so the field inside the gap is no longer uniform. The paths, timings and degree of overlap here are drawn to explain the mechanism described in the dissertation; no particle trajectories or electric fields are solved.</p></section>
+<section class="panel history"><h2>Back to my doctorate</h2><p>At Bosch, my task was to improve the ignition probability of a motorsport spark plug. We did not yet understand the first moments of the discharge well enough to explain why it would ignite reliably under some conditions and not others. I studied that question in my 2006 Dr.-Ing. dissertation, <em>Simulation der Funkendurchbruchphase in Gasen mittels stochastischer Methoden</em>, at the University of Dortmund. Here I show the underlying gas discharge in a generic short gap, without drawing a spark plug.</p><p><a href="https://cuvillier.de/de/shop/publications/2289-simulation-der-funkendurchbruchphase-in-gasen-mittels-stochastischer-methoden">Dissertation record</a> · <a href="https://cuvillier.de/uploads/preview/public_file/4720/3865377890.pdf#page=2">Original excerpt</a> · <a href="https://doi.org/10.1088/1361-6595/abaa05">Streamer physics</a></p><p class="note">A newly drawn schematic and a reduced stochastic model, not original doctoral code or data. Relative voltage settings and delay are dimensionless. The brief flash is drawn, not calculated. The model does not solve the electric field, gas chemistry, circuit or channel heating.</p></section>
+<details class="g-trials panel"><summary>Separate experiment: repeat stochastic trials and compare delays</summary><p class="note">This simplified branching model shows why delays can differ at the same setting. It does not simulate the photon feedback drawn above.</p>
+<figure class="panel scene"><svg viewBox="0 0 760 315" role="img" aria-labelledby="visualtitle"><title id="visualtitle">Development of an electrical discharge between generic electrodes</title><defs><filter id="glow"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="space"><stop stop-color="#0f182d"/><stop offset="1" stop-color="#111525"/></linearGradient></defs><rect width="760" height="315" fill="url(#space)"/><path d="M66 58v198 M694 58v198" stroke="#6980b2" stroke-width="14" stroke-linecap="round"/><g fill="#c6d9fc" font-size="16" font-family="monospace"><text x="44" y="34">−</text><text x="681" y="34">+</text><text x="304" y="34">GAS GAP</text></g><path d="M518 54H240m0 0 10-5m-10 5 10 5" fill="none" stroke="#6980b2" stroke-width="1.5"/><text x="255" y="76" fill="#abc0ed" font-size="12" font-family="monospace">APPLIED ELECTRIC FIELD (+ TO −)</text><g id="discharge"></g></svg><figcaption><span class="stage" id="stage"></span><br><span id="explain"></span><span class="readout"><span style="color:#88c4ff">● Electrons</span><span style="color:#ffc58c">● Positive ions</span></span></figcaption></figure>
+<div class="columns" id="stages"><button data-stage="seed" aria-pressed="false">01 · Seed</button><button data-stage="avalanche" aria-pressed="false">02 · Avalanche</button><button data-stage="streamer" aria-pressed="false">03 · Streamer</button><button data-stage="bridge" aria-pressed="false">04 · Breakdown</button><button data-stage="spark" aria-pressed="false">05 · Spark</button></div>
+<div class="controls"><button id="play" class="primary">Replay this trial</button><button id="next">New trial · same setting</button><label>Trial time <output id="time">0</output><input id="seek" type="range" min="0" max="120" value="0"></label><label>Applied voltage (relative) <output id="drive-label">Medium</output><input id="drive" type="range" min="0" max="2" value="1"></label></div>
+<div class="grid"><section class="panel histogram"><h2>Breakdown delay</h2><p class="note">60 deterministic-seed trials at the current setting. Bars count trials that bridge the gap; the horizontal axis is in model steps.</p><div id="hist"></div><p id="stat" class="readout"></p></section>
+</div>
+<footer class="note">Blue dots: electrons · Amber dots: positive ions · Bright outline: moving ionization front · Amber dashed path: possible photon feedback. Fresh electron–ion pairs form at the head; many of the heavier positive ions remain in the wake.</footer></details></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), max=120;
+function rng(seed){let n=seed>>>0;return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return (n+.5)/4294967296;};}
+function trial(seed,drive){
+ const rand=rng(seed), hazard=[.026,.061,.116][drive], growth=[.16,.27,.39][drive];
+ let born=null,front=null,bridge=null,n=0;
+ const numbers=[];
+ for(let i=0;i<=max;i++){
+   if(born===null&&rand()<hazard){born=i;n=1;}
+   else if(born!==null&&front===null){
+     // A stochastic branching process with a simple per-step birth probability.
+     const old=n;for(let j=0;j<old;j++)if(rand()<growth)n++;
+     if(n>=96){front=i;bridge=i+[35,28,21][drive];}
+   }
+   numbers.push(n);
+ }
+ return {seed,born,front,bridge:bridge!==null&&bridge<=max?bridge:null, numbers};
+}
+const copy={
+ wait:["Waiting for a seed","No free electron has appeared yet in this trial."],
+ seed:["01 · Seed electron","One free electron and its corresponding positive ion are shown as a pair."],
+ avalanche:["02 · Electron avalanche","Electron-impact ionization creates more electrons and ions. The avalanche does not yet bridge the gap."],
+ streamer:["03 · The streamer head moves","Fresh electron–ion pairs form at the head. Electrons and the front progress toward the positive electrode in this schematic; positive ions remain behind in the channel."],
+ bridge:["04 · Breakdown: the gap conducts","The ionized channel connects the electrodes. The applied voltage now drives current through this low-resistance path, like a brief short circuit."],
+ spark:["05 · The visible spark","If the source supplies enough energy, current heats the conducting channel and it emits light. This flash is illustrated separately; it is not a calculated arc."],
+ no:["No spark in this window","This trial has no bridged channel within 120 model steps. Try a new trial at the same setting."]
+};
+let setting=1, seed=41, run=trial(seed,setting), frame=null, since=0;
+function line(points,color,weight,extra=""){return '<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';}
+function dot(x,y,c,r=3){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';}
+function stageAt(t){if(run.bridge!==null&&t>=run.bridge)return t>=run.bridge+5?"spark":"bridge";if(t===max)return "no";if(run.front!==null&&t>=run.front)return "streamer";if(run.born===null||t<run.born)return "wait";return t<run.born+3?"seed":"avalanche";}
+function render(){
+ const t=+$("seek").value,stage=stageAt(t);
+ $("time").value=t+" / "+max+" · trial "+seed;
+ $("stage").textContent=copy[stage][0];$("explain").textContent=copy[stage][1];
+ document.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.stage===stage));
+ const rand=rng(seed^329411), pts=[];let svg="";
+ if(stage==="seed"){svg=dot(146,158,"#76abff",6)+dot(131,158,"#ffc58c",5);}
+ if(stage==="avalanche"){
+  const amount=Math.min(75,run.numbers[t]),f=Math.min(.95,(t-run.born)/28),center=153+179*f;
+  for(let i=0;i<amount;i++){const x=center+(rand()-.5)*(10+65*f),y=158+(rand()-.5)*(16+78*f);svg+=dot(x,y,"#82b5ff")+dot(x-22-rand()*45,y+11,"#efb37a",2);}
+ }
+ if(stage==="streamer"||stage==="bridge"||stage==="spark"){
+  const full=run.bridge??(run.front+[35,28,21][setting]);
+  const n=stage==="streamer"?Math.max(0,Math.min(1,(t-run.front)/(full-run.front))):1;
+  const xStart=137-71*n, xEnd=321+(694-321)*n;
+  const count=26;
+  for(let i=0;i<=count;i++){const f=i/count;pts.push([xStart+(xEnd-xStart)*f,158+(i===0?0:(rand()-.5)*20*Math.sin(Math.PI*f))]);}
+  const px=pts[count][0],py=pts[count][1];
+  svg=(stage==="spark"?line(pts,"#7da6ff",28,'filter="url(#glow)"'):line(pts,"#4671de",14,'opacity=".36"'))+line(pts,stage==="spark"?"#f6fbff":"#82aaff",stage==="spark"?5:3);
+  if(stage==="streamer"){
+    for(let i=3;i<24;i+=2){svg+=dot(pts[i][0],pts[i][1]+(i%4?8:-8),"#ffbf83",2.5);}
+    svg+='<ellipse cx="'+px+'" cy="'+py+'" rx="22" ry="31" fill="#83adff" fill-opacity=".12" stroke="#bbd3ff" stroke-width="2"/>';
+    for(let i=0;i<6;i++) {const dy=-21+i*8;svg+=dot(px-7+(i%3)*6,py+dy,"#ffbf83",3)+dot(Math.min(684,px+9+(i%3)*6),py+dy-3,"#88c4ff",3);}
+    const labelX=Math.min(px-42,548);
+    svg+='<text x="'+labelX+'" y="'+(py-42)+'" fill="#cfdeff" font-family="monospace" font-size="14">MOVING HEAD</text>';
+    if(n>.22&&n<.57){
+      svg+=line([[px-23,py+21],[82,229],[70,215]],"#ffc083",1.3,'stroke-dasharray="5 6"')+dot(86,215,"#8ac4ff",3);
+      svg+='<text x="101" y="251" fill="#ffca98" font-family="monospace" font-size="13">Photon can release a new electron → daughter avalanche</text>';
+    }
+  }else{
+    svg+='<rect x="227" y="214" width="306" height="41" rx="6" fill="#202c46" stroke="#7ea2ed"/><text x="380" y="239" text-anchor="middle" fill="#e1edff" font-size="14" font-family="monospace">'+(stage==="bridge"?"CONDUCTING PATH · CURRENT FLOWS":"HOT CHANNEL · VISIBLE FLASH")+'</text>';
+  }
+ }
+ $("discharge").innerHTML=svg;
+}
+function histogram(){
+ const n=60, d=Array.from({length:n},(_,i)=>trial(101+33771*i,setting).bridge).filter(x=>x!==null), bins=Array(12).fill(0);
+ d.forEach(v=>bins[Math.min(11,Math.floor(v/10))]++);
+ const highest=Math.max(1,...bins);
+ const bars=bins.map((v,i)=>{const h=72*v/highest;return '<rect x="'+(31+27*i)+'" y="'+(88-h)+'" width="22" height="'+h+'" rx="2" fill="#7399f9"/>';}).join("");
+ $("hist").innerHTML='<svg viewBox="0 0 370 114" role="img" aria-label="Distribution of simulated breakdown delays"><path d="M27 8v80h329" fill="none" stroke="#677da9"/>'+bars+'<g font-size="11" fill="#b9c9e6"><text x="27" y="108">0</text><text x="181" y="108">60</text><text x="331" y="108">120</text></g></svg>';
+ $("stat").textContent=d.length+" / "+n+" bridged · "+(n-d.length)+" did not bridge within the window.";
+}
+function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;$("play").textContent="Replay this trial";}
+function tick(now){$("seek").value=Math.min(max,Math.floor((now-since)/57));render();if(+$("seek").value<max)frame=requestAnimationFrame(tick);else stop();}
+function play(){stop();$("seek").value=0;render();since=performance.now();$("play").textContent="Pause";frame=requestAnimationFrame(tick);}
+$("play").onclick=()=>frame===null?play():stop();
+$("next").onclick=()=>{seed=(seed+33771)>>>0;run=trial(seed,setting);play();};
+$("seek").oninput=()=>{stop();render();};
+$("drive").oninput=()=>{stop();setting=+$("drive").value;$("drive-label").value=["Low","Medium","High"][setting];run=trial(seed,setting);$("seek").value=0;render();histogram();};
+$("stages").onclick=e=>{
+ const name=e.target.dataset.stage;if(!name)return;stop();
+ const t={seed:run.born,avalanche:run.born!==null&&run.front!==null?Math.min(run.born+8,run.front-1):run.born!==null?run.born+8:null,streamer:run.front===null?null:run.front+8,bridge:run.bridge,spark:run.bridge===null||run.bridge+5>max?null:run.bridge+5}[name];
+ $("seek").value=t===null?max:Math.min(t,max);render();
+};
+render();histogram();
+</script>
+<script>
+"use strict";
+(()=>{
+ const el=id=>document.getElementById(id);
+ const mother=[[380,65],[374,95],[386,125],[381,158],[395,192],[387,225],[402,260],[394,292],[390,337]];
+ const daughter=[
+ {fire:.28, born:.35, end:.58, from:[381,158], p:[[300,65],[289,96],[308,128],[337,146],[381,158]]},
+ {fire:.39, born:.46, end:.69, from:[395,192], p:[[462,65],[475,98],[453,127],[426,160],[395,192]]},
+ {fire:.52, born:.58, end:.79, from:[387,225], p:[[337,65],[331,102],[349,139],[350,176],[369,202],[387,225]]}
+ ];
+ const stages=[
+  [0,"01 · A seed electron","The applied voltage creates an overall field across the gas. One free electron starts moving toward the anode."],
+  [.14,"02 · The mother avalanche","Electron collisions with gas molecules create new electrons and positive ions. The electrons move ahead, leaving positive ions behind. This is still an avalanche, not a fully conducting channel."],
+  [.27,"03 · Photons seed daughter avalanches","Photons from the mother avalanche can reach the cathode and release new electrons. Each can start another avalanche. Watch the three dashed photon paths and the purple daughter trails."],
+  [.57,"04 · Daughters feed the main path","Space charge from the ions changes the local field. In this schematic the daughter avalanches grow down into the region of the mother avalanche, adding charge carriers to the forming plasma path."],
+  [.84,"05 · Breakdown: the gap conducts","The ionized path now connects both electrodes. The applied voltage drives a current surge through this low-resistance plasma path: a brief short-like event."],
+  [.93,"06 · The flash","With enough energy from the circuit, the plasma channel heats and emits light. This visible spark is shown separately from the breakdown modeled in the dissertation."]
+ ];
+ const rail=el("g-seek"),button=el("g-play"),duration=30000;
+ let frame=null,start=0,last=-1;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const poly=(p,c,w,attrs="")=>'<polyline points="'+p.map(a=>a.map(v=>v.toFixed(2)).join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+attrs+'/>';
+ const circle=(p,c,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+ function pathAt(p,t){const n=clamp(t)*(p.length-1),i=Math.min(p.length-2,Math.floor(n)),u=n-i,a=p[i],b=p[i+1];return p.slice(0,i+1).concat([[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]]);}
+ const motherProgress=t=>t<.64?.64*clamp((t-.12)/.40):.64+.36*clamp((t-.64)/.20); function show(){
+  const t=+rail.value/100;let i=0;while(i+1<stages.length&&t>=stages[i+1][0])i++;
+  if(i!==last){last=i;el("g-step").textContent=stages[i][1];el("g-text").textContent=stages[i][2];}
+  el("g-time").value=Math.round(t*100)+"%";let d="", m;
+  if(t<.12)d=circle([379,76],"#8ac8ff",6)+circle([370,77],"#ffc48b",3);
+  if(t>=.12){
+   const f=motherProgress(t);
+   m=pathAt(mother,f);
+   if(t>=.93)d+=poly(m,"#8cb9ff",45,'filter="url(#gGlow)"')+poly(m,"#eafbff",10);
+   else if(t>=.84)d+=poly(m,"#7da5ff",18,'opacity=".36"')+poly(m,"#b8d7ff",5);
+   else{
+    d+=poly(m,"#77b6ff",8,'opacity=".34"')+poly(m,"#8ac8ff",2.5);
+    for(let k=1;k<m.length;k++){const a=m[k];d+=circle([a[0]-8,a[1]-5],"#ffc48b",3)+circle([a[0]+11,a[1]-14],"#ffc48b",3);}
+    const head=m.at(-1);
+    d+='<g id="mother-head" data-y="'+head[1].toFixed(2)+'">'+circle(head,"#a9d8ff",5)+circle([head[0]-7,head[1]+6],"#8ac8ff",2)+circle([head[0]+10,head[1]-6],"#ffc48b",2)+'</g>';
+   }
+  }
+  daughter.forEach((v,n)=>{
+   if(t>=v.fire&&t<v.born+.09){const q=clamp((t-v.fire)/(v.born-v.fire)), pts=pathAt([pathAt(mother,motherProgress(v.fire)).at(-1),[v.p[0][0],66]],q);d+=poly(pts,"#ffc48b",1.5,'data-photon="'+n+'" stroke-dasharray="4 5" marker-end="url(#gArrow)"');}
+   if(t>=v.born&&t<.93){
+    const points=pathAt(v.p,(t-v.born)/(v.end-v.born));const head=points.at(-1);
+    d+='<g class="daughter" data-daughter="'+n+'">'+poly(points,"#a18df0",8,'opacity=".27"')+poly(points,"#b4a0ff",2)+circle(head,"#c5b8ff",4);
+    if(points.length>2){const a=points.at(-2);d+=circle([a[0]+6,a[1]-4],"#ffc48b",2.6);}
+    d+='</g>';
+   }
+  });
+  if(t>=.57&&t<.84)d+='<g fill="#ffe0bd" font-size="14" font-family="monospace"><text x="488" y="246">LOCAL FIELD</text><text x="488" y="265">RESHAPED BY IONS</text></g><path d="M480 248q-20-26-52-30" fill="none" stroke="#ffc48b" marker-end="url(#gArrow)"/>';
+  if(t>=.84)d+='<text x="461" y="286" fill="#e1edff" font-family="monospace" font-size="15">'+(t>=.93?"VISIBLE FLASH":"CURRENT FLOWS")+'</text>';
+  el("g-discharge").innerHTML=d;
+  document.querySelectorAll("[data-jump]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.jump)===+rail.value));
+ }
+ function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;button.textContent=+rail.value===100?"Replay slow sequence":"Play slow sequence";}
+ function tick(now){rail.value=Math.min(100,Math.floor((now-start)*100/duration));show();if(+rail.value===100)stop();else frame=requestAnimationFrame(tick);}
+ button.onclick=()=>{if(frame!==null){stop();return;}if(+rail.value===100){rail.value=0;show();}start=performance.now()-duration*(+rail.value)/100;button.textContent="Pause";frame=requestAnimationFrame(tick);};
+ rail.oninput=()=>{stop();show();};
+ el("g-buttons").onclick=e=>{if(!e.target.dataset.jump)return;stop();rail.value=e.target.dataset.jump;show();};
+ show();
+})();
+</script>
+</html>
