@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Change Agent · Local demo</title>
+<style>
+:root{color-scheme:dark;--panel:#172330;--line:#344655;--mint:#9aefcf}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#101721;color:#edf5fa;font:16px/1.5 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:clamp(18px,4vw,48px)}small,.meta,label{color:#a7bac9}h1{font-size:clamp(32px,5vw,51px);line-height:1.04;margin:.25em 0}h2{font-size:25px;margin:12px 0 2px}.lead{color:#bccbd5;margin:6px 0 19px}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 18px}.flow li{display:flex;align-items:flex-start;gap:11px;padding:13px 10px;border:1px solid var(--line);border-radius:11px;background:#15212c;position:relative}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:11px;color:var(--mint);z-index:1}.flow span{font-size:12px;line-height:24px;padding:0 5px;border-radius:4px;background:#26473f;color:var(--mint)}.flow small{display:block;overflow-wrap:anywhere}.flow b{font-size:15px}.workspace,section,.drawer{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px;margin:0 0 12px}.selector{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.summary{margin:5px 0 10px}.count{color:var(--mint);font-size:14px;font-weight:700}.check-list{list-style:none;margin:8px 0;padding:0}.check-list li{border-top:1px solid var(--line);padding:10px 0}.row-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.owner{display:block;color:var(--mint);font-size:12px;font-weight:750}.task-text{margin:0}.proof{margin:3px 0 0}.proof summary{font-size:14px;color:#afd7ee;text-decoration:underline;text-underline-offset:3px}.proof p{white-space:pre-wrap;overflow-wrap:anywhere;background:#101721;color:#c5d6e0;border-radius:7px;margin:6px 0;padding:10px}summary{cursor:pointer}.drawer[open]>summary{margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8d5e0}strong{color:var(--mint)}select,button,input{font:inherit;border:1px solid #596f80;border-radius:7px;padding:6px 9px;color:#edf5fa;background:#172534;max-width:100%}button{cursor:pointer;margin:4px}button:hover,select:hover{border-color:var(--mint)}.meta{font-size:13px}.count,.summary{overflow-wrap:anywhere}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:580px){.flow{grid-template-columns:1fr;gap:6px}.flow li{padding:7px 10px}.flow li:not(:last-child)::after{content:"";}.row-main{grid-template-columns:1fr;gap:5px}.row-main select{justify-self:start}}
+</style>
+<main><header><small>ENGINEERING CHANGE AGENT · LOCAL DEMO</small>
+<h1>Review changes</h1><p class="lead">See what changed and work through the affected items.</p>
+<ol class="flow" aria-label="Review workflow">
+<li><span>01</span><div><b>Change received</b><small id="flow-change">Select a change</small></div></li>
+<li><span>02</span><div><b>What is affected?</b><small id="flow-impact"></small></div></li>
+<li><span>03</span><div><b>Work through the checklist</b><small id="flow-progress"></small></div></li>
+</ol></header>
+<section class="workspace" aria-labelledby="check-title">
+<div class="selector"><label for="case">Sample case</label><select id="case"><option value="0">01 · Tighter tolerance / old inspection plan</option><option value="1">02 · Drawing and inspection plan match</option><option value="2">03 · Missing inspection plan</option><option value="3" selected>04 · Pump module / traceability</option></select></div>
+<h2 id="check-title">Review checklist</h2><p id="change-summary" class="summary"></p>
+<div id="check-progress" class="count" aria-live="polite"></div><ul id="check-list" class="check-list"></ul>
+<p id="save-note" class="meta">For this demo: Complete means reviewed, not released.</p>
+</section>
+<details class="drawer"><summary>Source documents and technical findings</summary><section class="grid" aria-label="Source documents"><div><strong id="beforeTitle">Drawing before</strong><pre id="before"></pre></div><div><strong id="afterTitle">Drawing after</strong><pre id="after"></pre></div><div><strong id="planTitle">Inspection plan</strong><pre id="plan"></pre></div></section><section><strong id="status"></strong><p id="detail"></p><small>Source fields: <span id="sources"></span></small><ul id="tasks" hidden></ul><p class="meta" id="unknown" hidden></p></section></details>
+<details class="drawer"><summary>Simulated handoff and response</summary><section><strong>Human handoff</strong><p id="state" aria-live="polite"></p><button id="queue"></button><label for="note" id="noteLabel" hidden>Simulated response</label><input id="note" placeholder="e.g. Quality will revise IP-001" hidden><button id="record" hidden>Record response</button><ol id="log"></ol><p class="meta">Synthetic data. Rules only, no language model. Nothing is sent, released or changed in an external system. The activity log resets on reload.</p></section></details>
+<p class="meta">Fictional examples · Rules, not AI · No transmission or release</p>
+</main><script>
+"use strict";
+const checklistStates=["Offen","In Klärung","Erledigt"];
+const checklistLabels=["Open","Under review","Complete"];
+const checklistKey="engineering-change-agent.checklist.v1";
+let checklistStore={};
+let checklistPersistence=false;
+try{
+ const saved=JSON.parse(localStorage.getItem(checklistKey)||"{}");
+ if(saved && typeof saved==="object"&&!Array.isArray(saved))checklistStore=saved;
+ localStorage.setItem(checklistKey,JSON.stringify(checklistStore));
+ checklistPersistence=true;
+}catch{}
+function checklistModel(data,result){
+ if(data.kind==="traceability"){
+  const evidence=d=>d.ref+"\n"+d.text;
+  const proof=evidence(data.after)+"\n\n"+evidence(data.instruction);
+  const items=[];
+  if(result.tasks?.some(t=>t.owner==="Production"))items.push({id:"mark",owner:"Production",label:"Update the module label to include its serial number and Data Matrix code.",proof});
+  if(result.tasks?.some(t=>t.owner==="Quality"))items.push({id:"record",owner:"Quality",label:"Link the end-of-line test result to the serial number.",proof});
+  if(result.unknown)items.push({id:"scanner",owner:"Production",label:"Verify whether the existing scanner reads Data Matrix codes.",proof:"The available documents do not specify the scanner's capabilities.\n\n"+proof,question:true});
+  if(result.status==="BLOCKED")items.push({id:"missing",owner:"Engineering",label:"Request the missing traceability document.",proof:result.sources.join(" · "),question:true});
+  return {change:data.before.ref+" → "+data.after.ref,summary:"Each pump module now needs its own serial number instead of one batch number per carton.",items};
+ }
+ const items=[];
+ const fmt=t=>Number(t).toFixed(2).replace(".",",");
+ const fmtRev=d=>"Rev. "+d.revision+", ±"+fmt(d.tolerance_mm)+" mm";
+ const plan=data.inspection_plan;
+ if(result.status==="REVIEW")items.push({id:"plan",owner:"Quality",label:"Check inspection plan "+plan.id+" against revision "+data.current.revision+" and update it if necessary.",proof:"Drawing: "+fmtRev(data.current)+"\nInspection plan "+plan.id+": Rev. "+plan.drawing_revision+", ±"+fmt(plan.tolerance_mm)+" mm"});
+ if(result.status==="BLOCKED")items.push({id:"missing",owner:"Quality",label:"Request the current inspection plan and check it against the drawing.",proof:"No matching inspection plan is available. The review requires that document.",question:true});
+ return {change:"Drawing · "+data.previous.revision+" → "+data.current.revision,summary:result.status==="NO FINDING"?"The drawing and inspection plan match. No review task follows from this comparison.":"Drawing "+fmtRev(data.previous)+" → "+fmtRev(data.current)+".",items};
+}
+function renderChecklist(data,result,$){
+ const model=checklistModel(data,result), caseKey=data.part+":"+model.change.replace(/^Drawing · /,"Zeichnung · ");
+ const saved=Object.hasOwn(checklistStore,caseKey)?checklistStore[caseKey]:{};
+ const valid=saved && typeof saved==="object"&&!Array.isArray(saved)?saved:{};
+ const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x;};
+ $("flow-change").textContent=model.change;
+ $("flow-impact").textContent=[...new Set(model.items.map(item=>item.owner))].join(" · ")||"No finding";
+ $("change-summary").textContent=model.summary;
+ function progress(){
+  const done=model.items.filter(i=>valid[i.id]==="Erledigt").length;
+  const msg=model.items.length?done+" of "+model.items.length+" complete":"No open review items";
+  $("check-progress").textContent=msg;$("flow-progress").textContent=msg;
+  $("save-note").textContent=(checklistPersistence?"Status saved in this browser. ":"Status resets on reload. ")+"Complete means reviewed, not released.";
+ }
+ $("check-list").replaceChildren(...model.items.map(item=>{
+  const li=el("li"), row=el("div","row-main"), body=el("div");
+  body.append(el("span","owner",item.owner),el("p","task-text",item.label));
+  const status=el("select");status.setAttribute("aria-label","Status: "+item.label);
+  for(const [i,name] of checklistStates.entries()){const option=el("option",null,checklistLabels[i]);option.value=name;status.append(option);}
+  status.value=checklistStates.includes(valid[item.id])?valid[item.id]:"Offen";
+  status.addEventListener("change",()=>{
+   if(!checklistStates.includes(status.value))return;
+   valid[item.id]=status.value;checklistStore[caseKey]=valid;
+   if(checklistPersistence){try{localStorage.setItem(checklistKey,JSON.stringify(checklistStore));}catch{checklistPersistence=false;}}
+   progress();
+  });
+  const proof=el("details","proof");
+  proof.append(el("summary",null,item.question?"Open question and evidence":"View evidence"),el("p",null,item.proof));
+  row.append(body,status);li.append(row,proof);return li;
+ }));
+ progress();
+}
+
+</script><script>
+"use strict";
+function assess(data){
+ if(data.kind==="traceability") return assessTraceability(data);
+ const {previous,current,inspection_plan:plan}=data;
+ const valid=x=>x && typeof x.revision==="string" && x.revision.trim() && Number.isFinite(x.tolerance_mm) && x.tolerance_mm>0;
+ if (!valid(previous)||!valid(current)) return {status:"BLOCKED",detail:"Drawing evidence is incomplete.",sources:["previous","current"]};
+ if (!plan || !plan.id || !plan.drawing_revision || !Number.isFinite(plan.tolerance_mm) || plan.tolerance_mm<=0) return {status:"BLOCKED",detail:"Obtain the current inspection plan before proceeding.",sources:["inspection_plan"]};
+ const stale=plan.drawing_revision!==current.revision, mismatch=plan.tolerance_mm!==current.tolerance_mm;
+ const detail=[stale&&"drawing revision is stale",mismatch&&"tolerance differs"].filter(Boolean).join("; ");
+ return {status:detail?"REVIEW":"NO FINDING",detail: detail ? plan.id+": "+detail+". Quality review required." : "Revision and tolerance match the inspection plan. This is not a release.",
+ sources:["current.revision","current.tolerance_mm","inspection_plan.drawing_revision","inspection_plan.tolerance_mm"]};
+}
+function assessTraceability({before,after,instruction}){
+ const valid=d=>d && d.ref && d.text && d.scope && d.record;
+ if(![before,after,instruction].every(valid)) return {status:"BLOCKED",detail:"Traceability evidence is missing or incomplete.",sources:["R-042","AA-017"]};
+ const tasks=[];
+ const add=(owner,action)=>tasks.push({owner,action,evidence:after.ref+": "+after.text+" / "+instruction.ref+": "+instruction.text});
+ if(after.scope!==instruction.scope) add("Production","Review how to apply the unique DataMatrix serial number to each module.");
+ if(after.record!==instruction.record) add("Quality","Review how to link the end-of-line test result to the module serial number.");
+ return {status:tasks.length?"REVIEW":"NO FINDING",detail:tasks.length?"Traceability changes from carton lot to individual module.":"The structured traceability fields match. This is not a release.",
+ sources:[before.ref,after.ref,instruction.ref],tasks,
+ unknown:tasks.length?"The excerpts do not establish whether the station can already scan DataMatrix codes.":""};
+}
+function transition(status,action,note,kind){
+ if(!["REVIEW","BLOCKED"].includes(status)) throw Error("No open action for this result.");
+ if(action==="queue"&&status==="REVIEW") return kind==="traceability" ? "PRODUCTION & QUALITY REVIEW REQUESTED (LOCAL)" : "QUALITY REVIEW REQUESTED (LOCAL)";
+ if(action==="request"&&status==="BLOCKED") return "EVIDENCE REQUESTED (LOCAL)";
+ if(action==="record"&&note.trim()) return "RESPONSE RECORDED · RECHECK REQUIRED";
+ throw Error("No valid action.");
+}
+if(typeof module!=="undefined") module.exports={assess,transition};
+</script><script>
+"use strict";
+// Synthetic source excerpts and manually structured fields; no text extraction yet.
+const pumpCase = {
+  "kind": "traceability",
+  "part": "pump-module",
+  "before": {
+    "ref": "R-042 Rev. B",
+    "text": "The lot number must appear on the outer carton.",
+    "scope": "carton_lot",
+    "record": "lot"
+  },
+  "after": {
+    "ref": "R-042 Rev. C",
+    "text": "Each pump module must carry its own serial number as a DataMatrix code. The serial number must be linked to the end-of-line test result.",
+    "scope": "unit_datamatrix",
+    "record": "serial"
+  },
+  "instruction": {
+    "ref": "AA-017 §4",
+    "text": "Print one lot label per outer carton. Store end-of-line test results under the lot number.",
+    "scope": "carton_lot",
+    "record": "lot"
+  }
+};
+if(typeof module!=="undefined") module.exports=pumpCase;
+
+</script><script>
+"use strict";
+const cases=[{"part":"mounting-bracket","previous":{"revision":"B","tolerance_mm":0.2},"current":{"revision":"C","tolerance_mm":0.1},"inspection_plan":{"id":"IP-001","drawing_revision":"B","tolerance_mm":0.2}},{"part":"cover-plate","previous":{"revision":"B","tolerance_mm":0.2},"current":{"revision":"C","tolerance_mm":0.2},"inspection_plan":{"id":"IP-002","drawing_revision":"C","tolerance_mm":0.2}},{"part":"spacer","previous":{"revision":"B","tolerance_mm":0.2},"current":{"revision":"C","tolerance_mm":0.1},"inspection_plan":null}];
+cases.push(pumpCase);
+const $=id=>document.getElementById(id);
+if(typeof location!=="undefined" && location.hash==="#pump") $("case").value="3";
+const histories=cases.map(()=>[]);
+function render(){
+ const i=Number($("case").value), data=cases[i], result=assess(data), log=histories[i];
+ const fmt=d=>d.revision+" | tolerance ±"+d.tolerance_mm.toFixed(2)+" mm";
+ const trace=data.kind==="traceability";
+ $("beforeTitle").textContent=trace?"Prior requirement":"Drawing before";
+ $("afterTitle").textContent=trace?"New requirement":"Drawing after";
+ $("planTitle").textContent=trace?"Work instruction":"Inspection plan";
+ const excerpt=d=>d.ref+"\n"+d.text;
+ $("before").textContent=trace ? excerpt(data.before) : fmt(data.previous);
+ $("after").textContent=trace ? excerpt(data.after) : fmt(data.current);
+ $("plan").textContent=trace ? excerpt(data.instruction) : (data.inspection_plan ? data.inspection_plan.id+" | "+fmt({...data.inspection_plan,revision:data.inspection_plan.drawing_revision}) : "No document provided");
+ const tasks=result.tasks??[];
+ $("tasks").hidden=!tasks.length;
+ $("tasks").replaceChildren(...tasks.map(task=>{const el=document.createElement("li");el.textContent=task.owner+": "+task.action+" Evidence: "+task.evidence;return el;}));
+ $("unknown").hidden=!result.unknown; $("unknown").textContent=result.unknown?"Open question: "+result.unknown:"";
+ if(typeof renderChecklist==="function") renderChecklist(data,result,$);
+ $("status").textContent=result.status; $("detail").textContent=result.detail; $("sources").textContent=result.sources.join(" · ");
+ $("queue").hidden=log.length>0 || result.status==="NO FINDING"; $("queue").textContent=result.status==="BLOCKED"?"Request missing document (local)":trace?"Create Production & Quality review (local)":"Create Quality review (local)";
+ $("state").textContent=log.at(-1)?.state ?? (result.status==="REVIEW"?(trace?"Ready to route to Production & Quality":"Ready to route to Quality"):result.status==="BLOCKED"?"Waiting for evidence":"No task required");
+ for(const id of ["note","noteLabel","record"]) $(id).hidden=log.length!==1;
+ $("log").replaceChildren(...log.map(entry=>{const el=document.createElement("li");el.textContent=entry.state+(entry.note?" — "+entry.note:"");return el;}));
+}
+$("case").addEventListener("change",()=>{$("note").value="";render();});
+$("queue").addEventListener("click",()=>{
+ const i=Number($("case").value), status=assess(cases[i]).status;
+ if(histories[i].length || status==="NO FINDING")return;
+ histories[i].push({state:transition(status,status==="REVIEW"?"queue":"request","",cases[i].kind)});render();
+});
+$("record").addEventListener("click",()=>{
+ const i=Number($("case").value), note=$("note").value.trim();
+ if(!note || histories[i].length!==1)return;
+ histories[i].push({state:transition(assess(cases[i]).status,"record",note),note});$("note").value="";render();
+});
+render();
+</script></html>
