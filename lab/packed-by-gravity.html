@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packed by Gravity · GARIKA LAB</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#080b13;color:#eef6ff}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center}
+main{width:min(100%,520px);padding:24px 18px 22px}
+.stage{position:relative;overflow:hidden;aspect-ratio:9/14;border:1px solid #1b2840;border-radius:20px;background:radial-gradient(ellipse at 50% 65%,#0d1832,#090e1c 55%,#090c15 85%);box-shadow:0 24px 60px #0006;text-align:center}
+.stage header{position:absolute;z-index:1;top:6.5%;left:5%;right:5%;pointer-events:none}
+.kicker{margin:0;color:#9eb8de;font-size:clamp(9px,2.25vw,11px);font-weight:760;letter-spacing:.16em}
+h1{margin:.5em 0 .62em;font-size:clamp(16px,4.6vw,23px);line-height:1.15;letter-spacing:-.03em}
+output{display:block;font-weight:840;font-size:clamp(33px,10vw,54px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.label{display:block;margin-top:3px;color:#b9c9e2;font-size:12px}
+#caption{position:absolute;bottom:2.7%;left:3%;right:3%;margin:0;color:#a8bdd9;font:650 clamp(8px,2vw,11px) system-ui;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+canvas{display:block;width:100%;height:100%}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}.controls button{padding:9px 13px;border:1px solid #334463;border-radius:9px;background:#111b2d;color:#eef6ff;font:600 13px system-ui;min-height:39px;cursor:pointer}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #9de7ff;outline-offset:3px}button.primary{background:#bddfff;border-color:#bddfff;color:#0b1c34}.meta{color:#9eafca;font-size:12px;margin:6px 0 0}.status{min-height:1.5em;color:#bbd7f4}summary{cursor:pointer;color:#aecdf4}a{color:#bedbff}@media (max-width:380px){main{padding:8px}.stage{border-radius:13px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main><section class="stage" aria-label="Animated 2D disk packing experiment">
+<header><p class="kicker">GARIKA LAB · GRANULAR PHYSICS</p><h1>How full can gravity pack a circle?</h1><output id="count" aria-label="Disks inside">0</output><span class="label">balls inside</span></header>
+<canvas id="canvas" width="360" height="560" role="img" aria-label="A circular container with an opening at the top. Equal blue disks fall, collide, and accumulate under gravity."></canvas><p id="caption">Gravity packing · 2D</p></section>
+<div class="controls"><button id="play" class="primary" type="button">Play</button><button id="seed" type="button">New run</button><button id="speed" type="button" aria-label="Change playback speed">1.6×</button></div>
+<p class="meta status" id="status" role="status">Ready · randomized run</p>
+<details class="meta"><summary>Notes on the model</summary><p>Equal disks fall into an open circular container. A fixed time step advances gravity and resolves disk contacts (restitution and friction) and wall contacts. The solver stops when a disk reaches the opening and is deflected outside over the rim. Coverage is the nominal area of disks fully inside divided by the container area. It is not a packing limit. Spawn positions and lateral velocities are freshly randomized for each run. Pause and resume preserve the current run. The solver and coefficients are independent of the reel; exact numbers need not agree.</p><p>Visual reference: <a href="https://www.instagram.com/reel/DgpqLtot_Qz/">PixelPhysics · Ball packing</a>.</p></details>
+</main><script>
+class Packing {
+  constructor(seed=2026) {
+    this.seed=seed>>>0; this.R=128; this.r=6.55; this.gap=.28;
+    this.lip=-this.R*Math.cos(this.gap); this.tip=this.R*Math.sin(this.gap);
+    this.dt=1/240; this.g=520; this.balls=[]; this.steps=0; this.next=0;
+    this.interval=29; this.spill=null; this.contacts=0;
+  }
+  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
+  add(){
+    const x=(this.random()-.5)*36, y=-194, r=this.r;
+    if(this.balls.some(b=>(b.x-x)**2+(b.y-y)**2<(2*r+.4)**2))return;
+    this.balls.push({x,y,vx:(this.random()-.5)*30,vy:40,entered:false,atMouth:false,shade:this.random(),angle:0,w:0});
+  }
+  wall(b){
+    const R=this.R,r=this.r;
+    let d=Math.hypot(b.x,b.y);
+    // Circle arc plus its rounded endpoints; the open cap is not a collider.
+    let nx=0,ny=0,over=0;
+    if(d>R-r && (b.y>=0 || Math.abs(b.x)>-b.y*Math.tan(this.gap))){
+      if(d< R+r || b.entered&&d<R+2*r && b.y>this.lip){
+        const inside=d<R || b.entered&&b.y>this.lip;
+        nx=b.x/d*(inside?-1:1);ny=b.y/d*(inside?-1:1);over=inside? d-R+r:R+r-d;
+      }
+    } else if(b.y<0 && d>R-2*r && d<R+2*r){
+      let dx=b.x-(b.x<0?-this.tip:this.tip),dy=b.y-this.lip, l=Math.hypot(dx,dy);
+      if(l<r&&l>1e-8){nx=dx/l;ny=dy/l;over=r-l;}
+    }
+    if(over>0){
+      b.x+=over*nx;b.y+=over*ny;
+      const vn=b.vx*nx+b.vy*ny, tx=-ny,ty=nx;
+      if(vn<0){const j=-vn*(1+(vn< -23?.14:0)),vt=b.vx*tx+b.vy*ty-r*b.w,jt=Math.max(-.48*j,Math.min(.48*j,-vt/3));
+        b.vx+=j*nx+jt*tx;b.vy+=j*ny+jt*ty;b.w-=2*jt/r;
+      }
+    }
+  }
+  pair(a,b){
+    const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,D=2*this.r;
+    if(d2>=D*D||d2<1e-12)return;
+    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,tx=-ny,ty=nx;
+    const c=Math.max(0,D-d-.007)*.49;
+    a.x-=c*nx;a.y-=c*ny;b.x+=c*nx;b.y+=c*ny;
+    const dvx=b.vx-a.vx,dvy=b.vy-a.vy,vn=dvx*nx+dvy*ny;
+    if(vn<0){
+      const j=-vn*(1+(vn< -27?.15:0))/2;
+      const vt=dvx*tx+dvy*ty-this.r*(a.w+b.w),jt=Math.max(-.42*j,Math.min(.42*j,-vt/6));
+      a.vx-=j*nx+jt*tx;a.vy-=j*ny+jt*ty;b.vx+=j*nx+jt*tx;b.vy+=j*ny+jt*ty;
+      a.w-=2*jt/this.r;b.w-=2*jt/this.r;
+    }
+  }
+  step(){
+    if(this.spill)return;
+    let bs=this.balls, dt=this.dt;
+    if(this.steps>=this.next){this.add();this.next=this.steps+this.interval;}
+    for(const b of bs){b.vy+=this.g*dt;b.vx*=.9994;b.vy*=.9994;b.w*=.998;b.x+=b.vx*dt;b.y+=b.vy*dt;b.angle+=b.w*dt;}
+    const grid=new Map(), pairs=[], cell=16;
+    for(let i=0;i<bs.length;i++){const a=bs[i],x=Math.floor(a.x/cell),y=Math.floor(a.y/cell);for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){const near=grid.get((x+ox)+4096*(y+oy));if(near)for(const j of near)pairs.push(j,i);}
+      const k=x+4096*y;let v=grid.get(k);if(!v)grid.set(k,v=[]);v.push(i);}
+    for(let k=0;k<24;k++){if((k&1)===0){for(let n=0;n<pairs.length;n+=2)this.pair(bs[pairs[n]],bs[pairs[n+1]]);}
+      else{for(let n=pairs.length-2;n>=0;n-=2)this.pair(bs[pairs[n]],bs[pairs[n+1]]);}
+      for(const b of bs)this.wall(b);
+    }
+    const before=this.stats();
+    for(const b of bs){
+      const d=Math.hypot(b.x,b.y);
+      if(d<this.R-this.r && b.y>this.lip+2*this.r)b.entered=true;
+      if(Math.abs(b.x)<this.tip+this.r&&Math.abs(b.y-this.lip)<2*this.r)b.atMouth=true;
+      // A disk that entered and later leaves over the open rim; incoming disks do not count.
+      if((b.entered||b.atMouth) && b.y<this.lip+this.r && Math.abs(b.x)>this.tip+this.r && d>this.R+this.r*.5){
+        this.spill={...before,ball:b,step:this.steps};break;
+      }
+    }
+    this.steps++;
+  }
+  stats(){const count=this.balls.reduce((n,b)=>n+(Math.hypot(b.x,b.y)<=this.R-this.r+.18?1:0),0);
+    return {count, fill:100*count*this.r**2/this.R**2};
+  }
+}
+if(typeof module!=='undefined')module.exports=Packing;
+const el=id=>document.getElementById(id);
+const canvas=el('canvas'), ctx=canvas.getContext('2d',{alpha:true});
+const W=360,H=560,O={x:180,y:370};
+const usedSeeds=new Set(), seedWord=new Uint32Array(1);
+function freshSeed(){
+  let candidate;
+  do {
+    candidate=window.crypto?.getRandomValues
+      ? window.crypto.getRandomValues(seedWord)[0]
+      : Math.floor(Math.random()*4294967296);
+  } while(usedSeeds.has(candidate));
+  usedSeeds.add(candidate);
+  return candidate;
+}
+let seed=freshSeed(),model=new Packing(seed),runNo=1,running=false,raf=0,t0=0,debt=0,speed=1.6,last=0;
+const runLabel=()=> 'random run '+runNo;
+function sprites(){
+  const out=[];
+  for(let i=0;i<32;i++){
+    const c=document.createElement('canvas');c.width=c.height=64;const s=c.getContext('2d'),h=211-i*.9;
+    const g=s.createRadialGradient(24,22,1,33,34,32);
+    g.addColorStop(0,'#e1f7ff');g.addColorStop(.21,`hsl(${h} 94% 80%)`);g.addColorStop(.58,`hsl(${h} 62% 55%)`);g.addColorStop(.86,`hsl(${h+5} 68% 28%)`);g.addColorStop(1,`hsl(${h+7} 62% 18%)`);
+    s.beginPath();s.arc(32,32,28,0,Math.PI*2);s.fillStyle=g;s.fill();s.strokeStyle='rgba(180,222,255,.48)';s.lineWidth=1.2;s.stroke();out.push(c);
+  }return out;
+}
+const balls=sprites();
+function render(){
+  const scale=canvas.width/W;ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);
+  ctx.save();ctx.translate(O.x,O.y);
+  const a=model.gap, R=model.R, p=Math.PI, y=model.lip,x=model.tip;
+  ctx.lineWidth=1.55;ctx.strokeStyle='#c2d4ef';ctx.shadowColor='#609ff3';ctx.shadowBlur=6;
+  ctx.beginPath();ctx.arc(0,0,R,-p/2+a,3*p/2-a);ctx.stroke();ctx.shadowBlur=0;
+  ctx.fillStyle='#cae3ff';for(const side of [-1,1]){ctx.beginPath();ctx.arc(side*x,y,2,0,p*2);ctx.fill();}
+  const r=model.r*64/56;
+  for(const b of model.balls){
+    if(b.y< -207||b.y>180||Math.abs(b.x)>190)continue;
+    ctx.drawImage(balls[Math.min(31,Math.floor(b.shade*32))],b.x-r,b.y-r,r*2,r*2);
+  }
+  ctx.restore();
+  const n=model.stats();if(last!==n.count){el('count').value=n.count;last=n.count;}
+  if(model.spill){
+    const b=model.spill.ball;ctx.strokeStyle='#ffcb9c';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(O.x+b.x,O.y+b.y,model.r+4,0,Math.PI*2);ctx.stroke();
+    el('caption').textContent='First spill · '+n.fill.toFixed(1)+'% coverage';
+    el('status').textContent=runLabel()+' · '+n.count+' disks · '+n.fill.toFixed(1)+'% · first overflow';
+  }
+}
+function resize(){const k=Math.max(1,Math.min(3,window.devicePixelRatio||1));canvas.width=W*k;canvas.height=H*k;render();}
+function frame(t){if(!running)return;if(!t0)t0=t;debt+=Math.min(.06,(t-t0)/1000)*speed;t0=t;
+  for(let n=0;debt>=model.dt&&n<32&&!model.spill;n++){model.step();debt-=model.dt;}
+  render();if(model.spill){pause();el('play').textContent='Play again';return;}
+  if(model.steps>28800){pause();el('status').textContent='Run limit reached without overflow';return;}
+  raf=requestAnimationFrame(frame);
+}
+function pause(){running=false;cancelAnimationFrame(raf);t0=0;el('play').textContent='Play';}
+function run(){running=true;el('play').textContent='Pause';el('status').textContent='Running · '+runLabel();raf=requestAnimationFrame(frame);}
+function reset(start){pause();debt=0;model=new Packing(seed);last=-1;el('caption').textContent='Gravity packing · 2D';el('status').textContent='Ready · '+runLabel();render();if(start)run();}
+el('play').onclick=()=>{if(model.spill||model.steps>28800)newRun();else if(running){pause();el('status').textContent='Paused · '+runLabel();}else run();};
+function newRun(){seed=freshSeed();runNo++;reset(true);}
+el('seed').onclick=newRun;
+el('speed').onclick=()=>{speed=speed===1.6?1:speed===1?2.5:1.6;el('speed').textContent=speed+'×';};
+addEventListener('resize',resize);reset(false);resize();
+</script></html>
